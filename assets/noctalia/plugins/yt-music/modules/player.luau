@@ -11,6 +11,8 @@ local log = logger.module("ytm", "player")
 
 local publish = store.publish
 
+local MPV_SOCKET = "/tmp/yt-music/mpv.sock"
+
 local stream_generation = 0
 
 -- Original insertion order kept while shuffling so toggling shuffle OFF can
@@ -618,39 +620,33 @@ function Player.stop()
 	publish()
 end
 
+local function restart_current()
+	if #state.player.queue > 0 then
+		local idx = state.player.index > 0 and state.player.index or 1
+		Player.play_index(idx)
+	elseif state.player.id and state.player.id ~= "" then
+		Player.play(state.player)
+	end
+end
+
 function Player.toggle()
 	if state.player.status == "playing" then
 		mpv.send((noctalia.json.encode({ command = { "set_property", "pause", true } })))
 		state.player.status = "paused"
 		publish()
 	elseif state.player.status == "paused" then
-		noctalia.runAsync(
-			[[
-            SOCK="/tmp/yt-music/mpv.sock"
-            [ -S "$SOCK" ] && echo "YES" || echo "NO"
-        ]],
-			function(res)
-				if res and res.stdout and res.stdout:find("YES") then
-					mpv.send((noctalia.json.encode({ command = { "set_property", "pause", false } })))
-					state.player.status = "playing"
-					publish()
-				else
-					if #state.player.queue > 0 then
-						local idx = state.player.index > 0 and state.player.index or 1
-						Player.play_index(idx)
-					elseif state.player.id and state.player.id ~= "" then
-						Player.play(state.player)
-					end
-				end
-			end
-		)
-	elseif state.player.status == "stopped" or state.player.status == "idle" then
-		if #state.player.queue > 0 then
-			local idx = state.player.index > 0 and state.player.index or 1
-			Player.play_index(idx)
-		elseif state.player.id and state.player.id ~= "" then
-			Player.play(state.player)
+		-- The old shell probe needed an async slot; when the boot burst had
+		-- them all busy it was refused, and the toggle vanished. fileExists is
+		-- a cheap synchronous stat and works for Unix sockets too.
+		if noctalia.fileExists(MPV_SOCKET) then
+			mpv.send((noctalia.json.encode({ command = { "set_property", "pause", false } })))
+			state.player.status = "playing"
+			publish()
+		else
+			restart_current()
 		end
+	elseif state.player.status == "stopped" or state.player.status == "idle" then
+		restart_current()
 	end
 end
 

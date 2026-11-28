@@ -57,8 +57,6 @@
       "flakes"
     ];
 
-    # Persistent on the installed system: flake.nix's nixConfig is only used
-    # when accept-flake-config is enabled, which is not the case by default.
     extra-substituters = [
       "https://noctalia.cachix.org"
     ];
@@ -93,28 +91,42 @@
     ];
     shell=pkgs.fish;
   };
-  xdg.portal = {
-    enable = true;
+  xdg.portal =
+    let
+      strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    in
+    {
+      enable = true;
 
-    extraPortals = with pkgs;[
-      xdg-desktop-portal-gtk
-      xdg-desktop-portal-wlr
-      inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
-    config =
-      let
-        portalBackends = {
-          default = [ "gtk" ];
+      extraPortals = with pkgs; [
+        xdg-desktop-portal-gtk
+        xdg-desktop-portal-wlr
+        strata.fileChooserPortal
+      ];
+      config =
+        let
+          portalBackends = {
+            default = [ "gtk" ];
 
-          "org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
-          "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
-          "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+            "org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
+            "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+            "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+          };
+        in
+        {
+          common = {
+            "org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
+          };
+          # mango = portalBackends;
+          umbriel = builtins.removeAttrs portalBackends [ "default" ];
         };
-      in {
-        mango = portalBackends;
-        umbriel = builtins.removeAttrs portalBackends [ "default" ];
-      };
-  };
+    };
+
+  services.dbus.packages =
+    let
+      strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    in
+    [ strata.fileManagerService ];
 
   programs.fish.enable = true;
   services.power-profiles-daemon.enable = true;

@@ -6,6 +6,7 @@ local state = store.state
 
 local handled_nonce = 0
 local probe_tick = 19
+local boot_scheduled = false
 
 local logger = require("./utils/log.luau")
 local network = require("./utils/network.luau")
@@ -307,6 +308,39 @@ local ACTIONS = {
 	end,
 }
 
+-- A callback that exceeded its CPU budget used to lose the action entirely:
+-- the CLI still says "ok: dispatched", but neither the handler nor an error
+-- ever appeared. Keep refused async actions in a queue and drain one per tick.
+local pending_actions = {}
+
+local function dispatch_action(action, req)
+	local handler = ACTIONS[action]
+	if not handler then
+		log("dispatch: unhandled action '" .. action .. "'")
+		return
+	end
+	local ok, err = pcall(handler, req or {})
+	if not ok then
+		log("dispatch error in '" .. action .. "': " .. tostring(err))
+	end
+end
+
+local function dispatch_async(action, req)
+	if not noctalia.runAsync("true", function()
+		dispatch_action(action, req)
+	end) then
+		table.insert(pending_actions, { action = action, req = req or {} })
+	end
+end
+
+local function flush_pending_actions()
+	if #pending_actions == 0 then
+		return
+	end
+	local next_action = table.remove(pending_actions, 1)
+	dispatch_action(next_action.action, next_action.req)
+end
+
 noctalia.state.watch(REQ_KEY, function(req)
 	if type(req) ~= "table" or not req.nonce or req.nonce <= handled_nonce then
 		return
@@ -315,20 +349,125 @@ noctalia.state.watch(REQ_KEY, function(req)
 	local action = tostring(req.action or "")
 	log("request nonce=" .. req.nonce .. " action=" .. action)
 
-	local handler = ACTIONS[action]
-	if handler then
-		noctalia.runAsync("true", function()
-			local ok, err = pcall(handler, req)
-			if not ok then
-				log("request error in '" .. action .. "': " .. tostring(err))
-			end
-		end)
+	if ACTIONS[action] then
+		dispatch_async(action, req)
 	else
 		log("request: unhandled action '" .. action .. "'")
 	end
 end)
 
+-- Shell keybinds can control playback through plugin IPC.
+-- Example: noctalia msg plugin sh4dow/yt-music:service all toggle
+--
+-- These globals must be registered before any boot work below: the host has a
+-- CPU budget for the load chunk, and an overrun there silently drops every
+-- callback declared after the offending call (the CLI still reports
+-- "ok: dispatched", because it only queues the call).
+--
+-- Transport actions are deliberately run inline. They are tiny, and depending
+-- on a free async slot made the shell command the one input that could always
+-- be dropped during the boot burst.
+local INLINE_IPC = {
+	toggle = true,
+	next = true,
+	prev = true,
+	seek = true,
+	volume = true,
+	toggle_mute = true,
+	stop = true,
+	toggle_shuffle = true,
+	cycle_repeat = true,
+	toggle_autoplay = true,
+}
+
+function onIpc(event, _payload)
+	local action = tostring(event or "")
+	log("ipc event='" .. action .. "'")
+	if not ACTIONS[action] then
+		log("ipc: unhandled event '" .. action .. "'")
+		return
+	end
+	if INLINE_IPC[action] then
+		dispatch_action(action, {})
+	else
+		dispatch_async(action, {})
+	end
+end
+
+function onStop()
+	if api and api.save_session then
+		api.save_session(state.player)
+	end
+	logger.flush()
+end
+
+-- The host gives the load chunk a limited CPU budget. Reading caches, parsing
+-- cookies and starting a library fetch in the chunk itself can overrun it,
+-- which truncates the rest of the script (and with it any callbacks declared
+-- after the offending call). Do that work in a separate callback instead, and
+-- retry from update() if no async slot was free at boot.
+local function boot()
+	mpv.kill()
+	library.load_offline_meta()
+	home.load_cached()
+	auth.detect_browsers()
+	auth.check_health()
+	auth.load_cached_cookies()
+	if api and api.load_cached_library then
+		local cached_lib = api.load_cached_library()
+		if cached_lib then
+			state.library = cached_lib
+		end
+	end
+	if not noctalia.fileExists(const.COOKIE_PATH) then
+		-- Signed out (e.g. cookies cleared between runs): drop recently-played
+		-- and the saved session from memory AND delete their persisted copies
+		-- so nothing stale resurrects after a later sign-in.
+		state.recent_playlists = {}
+		noctalia.removeFile(const.RECENT_PLAYLISTS_CACHE_PATH)
+		state.home_sections = {}
+		noctalia.removeFile(const.HOME_SECTIONS_CACHE_PATH)
+		state.player = require("./utils/schema.luau").new().player
+		noctalia.removeFile(const.SESSION_CACHE_PATH)
+	elseif api and api.load_cached_recent_playlists then
+		local cached_recent = api.load_cached_recent_playlists()
+		if cached_recent then
+			state.recent_playlists = cached_recent
+		end
+	end
+	-- Restore the saved track before any network work. A slow verify/library
+	-- callback can exhaust this boot callback's CPU budget; the queue must
+	-- already be live by then or a shell toggle has nothing to resume.
+	if api and api.load_session then
+		local sess = api.load_session()
+		if type(sess) == "table" and sess.id and sess.id ~= "" then
+			player.restore_session(sess)
+		end
+	end
+	-- Only refresh the home feed for a verified session: the guest response is
+	-- two generic shelves and would overwrite the personalised cache.
+	auth.verify_login(function()
+		home.refresh_home()
+	end)
+	if api and api.library then
+		api.library()
+	end
+	store.publish()
+end
+
+local function schedule_boot()
+	if boot_scheduled then
+		return
+	end
+	if noctalia.runAsync("true", boot) then
+		boot_scheduled = true
+	end
+end
+
 function update()
+	if not boot_scheduled then
+		schedule_boot()
+	end
 	if api.library_pending() then
 		api.finish_library(function(playlists)
 			state.refreshing_library = false
@@ -383,7 +522,9 @@ function update()
 	if cacheops.pump_stats then
 		cacheops.pump_stats()
 	end
+	flush_pending_actions()
 	store.flush()
+	logger.flush()
 end
 
 noctalia.setUpdateInterval(1000)
@@ -394,74 +535,6 @@ if noctalia.fileExists(const.COOKIE_PATH) then
 	state.status = "ready"
 	state.cookies_path = const.COOKIE_PATH
 end
-mpv.kill()
-library.load_offline_meta()
-home.load_cached()
-auth.detect_browsers()
-auth.check_health()
-auth.load_cached_cookies()
-if api and api.load_cached_library then
-	local cached_lib = api.load_cached_library()
-	if cached_lib then
-		state.library = cached_lib
-	end
-end
-noctalia.runAsync("true", function()
-	local const = require("./api/constants.luau")
-	if not noctalia.fileExists(const.COOKIE_PATH) then
-		-- Signed out (e.g. cookies cleared between runs): drop recently-played
-		-- and the saved session from memory AND delete their persisted copies
-		-- so nothing stale resurrects after a later sign-in.
-		state.recent_playlists = {}
-		noctalia.removeFile(const.RECENT_PLAYLISTS_CACHE_PATH)
-		state.home_sections = {}
-		noctalia.removeFile(const.HOME_SECTIONS_CACHE_PATH)
-		state.player = require("./utils/schema.luau").new().player
-		noctalia.removeFile(const.SESSION_CACHE_PATH)
-	elseif api and api.load_cached_recent_playlists then
-		local cached_recent = api.load_cached_recent_playlists()
-		if cached_recent then
-			state.recent_playlists = cached_recent
-		end
-	end
-	-- Only refresh the home feed for a verified session: the guest response is
-	-- two generic shelves and would overwrite the personalised cache.
-	auth.verify_login(function()
-		home.refresh_home()
-	end)
-	if api and api.load_session then
-		local sess = api.load_session()
-		if type(sess) == "table" and sess.id and sess.id ~= "" then
-			player.restore_session(sess)
-		end
-	end
-	store.publish()
-end)
-if api and api.library then
-	api.library()
-end
+schedule_boot()
 store.publish()
 
--- Shell keybinds can control playback through plugin IPC.
--- Example: noctalia msg plugin sh4dow/yt-music:service all toggle
-function onIpc(event, _payload)
-	local action = tostring(event or "")
-	log("ipc event='" .. action .. "'")
-	local handler = ACTIONS[action]
-	if not handler then
-		log("ipc: unhandled event '" .. action .. "'")
-		return
-	end
-	noctalia.runAsync("true", function()
-		local ok, err = pcall(handler, {})
-		if not ok then
-			log("ipc error in '" .. action .. "': " .. tostring(err))
-		end
-	end)
-end
-
-function onStop()
-	if api and api.save_session then
-		api.save_session(state.player)
-	end
-end

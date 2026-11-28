@@ -52,11 +52,10 @@
         "Mod+Shift+R" = "config-reload";
 
         # Applications
-        "Mod+Return" = "spawn ghostty";
-        "Mod+Shift+Return" = "spawn ghostty --title=ghostty-float";
+        "Mod+Return" = "spawn alacritty";
+        "Mod+Shift+Return" = "spawn kitty ";
         "Mod+F" = "spawn ghostty -e superfile";
-        "Mod+Alt+N" = "spawn neovide";
-        "Mod+Shift+T" = "spawn ghostty --title=ghostty-cliamp -e smassh";
+        "Mod+Shift+T" = "spawn kitty -e smassh";
         "Mod+B" = "spawn firefox";
         "Mod+E" = "spawn strata";
 
@@ -95,8 +94,6 @@
         "Ctrl+Alt+H" = "window-modify-width-left -0.02";
         "Ctrl+Alt+L" = "window-modify-width-right +0.02";
 
-        # Window states. Umbriel's pinned state covers both mango's global
-        # (all tags) and overlay (always on top) states.
         "Mod+G" = "window-toggle-pinned";
         "Alt+Tab" = "overview-toggle";
         "Alt+A" = "window-toggle-floating";
@@ -111,12 +108,9 @@
         "Alt+E" = "window-set-primary-extent 1.0";
         "Alt+X" = "window-cycle-primary-extent";
 
-        # Tile layout. Mango's zoom swaps with the master; Umbriel has no
-        # targeted master swap, so step toward it in layout order.
         "Mod+Shift+E" = "layout-master-count-increase";
         "Alt+S" = "window-swap-previous";
 
-        # Layout switching: mango tile/scroller are Umbriel master/scrolling.
         "Mod+N" = "workspace-set-layout toggle scrolling master";
         "Ctrl+Mod+I" = "workspace-set-layout master";
         "Ctrl+Mod+L" = "workspace-set-layout scrolling";

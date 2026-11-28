@@ -79,5 +79,5 @@ cross_volume_drop_strategy = "always-ask"
 open_folder_after_drop = false
 date_format = "relative"
 release_channel = "stable"
-restore_tabs = true
+restore_tabs = false
 remember_folder_views = true

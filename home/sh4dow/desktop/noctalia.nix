@@ -81,7 +81,7 @@
           capsule_thickness = 0.73999998718500137;
           concave_edge_corners = false;
           enabled = true;
-          end = [ "network" ];
+          end = [ "network" "volume" ];
           margin_edge = 2;
           margin_ends = 500;
           padding = 17;
@@ -592,4 +592,5 @@
   xdg.dataFile."noctalia/plugins/yt-music".source =
     config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/yt-music";
+
 }

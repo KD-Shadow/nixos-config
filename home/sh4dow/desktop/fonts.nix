@@ -6,8 +6,11 @@
     dejavu_fonts
 
     jetbrains-mono
+    iosevka
     nerd-fonts.jetbrains-mono
     nerd-fonts.meslo-lg
+    nerd-fonts.caskaydia-mono
+    nerd-fonts.iosevka-term-slab 
 
     liberation_ttf
 

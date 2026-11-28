@@ -86,8 +86,8 @@
       enable = true;
 
       font = {
-        name = "JetBrainsMono Nerd Font Mono";
-        size = 9;
+        name = "Iosevka";
+        size = 10;
       };
 
       settings = {
