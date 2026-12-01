@@ -1,10 +1,25 @@
-{ ... }:
+{ config, ... }:
 
 {
+  # Local snippets are symlinked out of the repo so they stay editable.
+  xdg.configFile."zed/snippets".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/zed/snippets";
+
   programs.zed-editor = {
     enable = true;
 
-    extensions = ["html" "toml" "symbols" "python-requirements" "aura-theme" "rust-snippets" "python-requirements" "nix" "rust"];
+    extensions = [
+      "aura-theme"
+      "nix"
+      "toml"
+      "symbols"
+      "html"
+      "emmet"
+      "svelte"
+      "python-requirements"
+      "python-refactoring"
+      "rust-snippets"
+    ];
 
     userSettings = {
       active_pane_modifiers = {
@@ -282,6 +297,28 @@
           code_actions_on_format = {
             "source.organizeImports.ruff" = true;
           };
+        };
+
+        Rust = {
+          formatter = "language_server";
+        };
+        JavaScript = {
+          formatter = "language_server";
+        };
+        TypeScript = {
+          formatter = "language_server";
+        };
+        TSX = {
+          formatter = "language_server";
+        };
+        HTML = {
+          formatter = "language_server";
+        };
+        CSS = {
+          formatter = "language_server";
+        };
+        Svelte = {
+          formatter = "language_server";
         };
       };
 

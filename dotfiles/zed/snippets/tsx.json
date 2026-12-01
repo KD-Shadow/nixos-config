@@ -1,0 +1,54 @@
+{
+  "React TS component": {
+    "prefix": "rfc",
+    "body": [
+      "interface ${1:Props} {",
+      "    ${2:children}: React.ReactNode;",
+      "}",
+      "",
+      "export function ${3:Component}({ $2 }: $1) {",
+      "    return (",
+      "        <div>$0</div>",
+      "    );",
+      "}"
+    ],
+    "description": "React TypeScript component"
+  },
+  "React arrow component": {
+    "prefix": "rafc",
+    "body": [
+      "interface ${1:Props} {",
+      "    ${2:children}: React.ReactNode;",
+      "}",
+      "",
+      "const ${3:Component} = ({ $2 }: $1) => {",
+      "    return (",
+      "        <div>$0</div>",
+      "    );",
+      "};",
+      "",
+      "export default ${3:Component};"
+    ],
+    "description": "React TypeScript arrow component"
+  },
+  "useState": {
+    "prefix": "us",
+    "body": ["const [${1:state}, set${2:State}] = useState<${3:type}>(${4:initial});"],
+    "description": "React useState hook"
+  },
+  "useEffect": {
+    "prefix": "ue",
+    "body": ["useEffect(() => {", "    $0", "}, []);"],
+    "description": "React useEffect hook"
+  },
+  "Interface": {
+    "prefix": "int",
+    "body": ["interface ${1:Name} {", "    ${2:field}: ${3:string};", "}"],
+    "description": "Interface"
+  },
+  "Type alias": {
+    "prefix": "type",
+    "body": ["type ${1:Name} = ${2:string};"],
+    "description": "Type alias"
+  }
+}

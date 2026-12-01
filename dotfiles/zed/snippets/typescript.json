@@ -1,0 +1,57 @@
+{
+  "Interface": {
+    "prefix": "int",
+    "body": ["interface ${1:Name} {", "    ${2:field}: ${3:string};", "}"],
+    "description": "Interface"
+  },
+  "Type alias": {
+    "prefix": "type",
+    "body": ["type ${1:Name} = ${2:string};"],
+    "description": "Type alias"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": ["enum ${1:Name} {", "    ${2:Value},", "}"],
+    "description": "Enum"
+  },
+  "Typed function": {
+    "prefix": "fn",
+    "body": ["function ${1:name}(${2}): ${3:void} {", "    $0", "}"],
+    "description": "Typed function"
+  },
+  "Typed arrow function": {
+    "prefix": "afn",
+    "body": ["const ${1:name} = (${2}): ${3:void} => {", "    $0", "};"],
+    "description": "Typed arrow function"
+  },
+  "React TS component": {
+    "prefix": "rfc",
+    "body": [
+      "interface ${1:Props} {",
+      "    ${2:children}: React.ReactNode;",
+      "}",
+      "",
+      "export function ${3:Component}({ $2 }: $1) {",
+      "    return (",
+      "        <div>$0</div>",
+      "    );",
+      "}"
+    ],
+    "description": "React TypeScript component"
+  },
+  "useState": {
+    "prefix": "us",
+    "body": ["const [${1:state}, set${2:State}] = useState<${3:type}>(${4:initial});"],
+    "description": "React useState hook"
+  },
+  "useEffect": {
+    "prefix": "ue",
+    "body": ["useEffect(() => {", "    $0", "}, []);"],
+    "description": "React useEffect hook"
+  },
+  "Named import": {
+    "prefix": "imp",
+    "body": ["import { ${1:name} } from \"${2:module}\";"],
+    "description": "Named import"
+  }
+}

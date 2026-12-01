@@ -1,0 +1,68 @@
+{
+  "Function": {
+    "prefix": "fn",
+    "body": ["fn ${1:name}(${2}) ${3:-> ${4:()}} {", "    $0", "}"],
+    "description": "Function"
+  },
+  "Public function": {
+    "prefix": "pfn",
+    "body": ["pub fn ${1:name}(${2}) ${3:-> ${4:()}} {", "    $0", "}"],
+    "description": "Public function"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "#[derive(${1:Debug, Clone})]",
+      "struct ${2:Name} {",
+      "    ${3:field}: ${4:Type},",
+      "}"
+    ],
+    "description": "Struct with derives"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": ["#[derive(${1:Debug, Clone})]", "enum ${2:Name} {", "    ${3:Variant},", "}"],
+    "description": "Enum with derives"
+  },
+  "Impl block": {
+    "prefix": "impl",
+    "body": [
+      "impl ${1:Type} {",
+      "    pub fn ${2:new}(${3}) -> Self {",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "Impl block with constructor"
+  },
+  "Match": {
+    "prefix": "match",
+    "body": ["match ${1:value} {", "    ${2:pattern} => ${3:expr},", "    _ => ${4:todo!()},", "}"],
+    "description": "Match expression"
+  },
+  "If let Some": {
+    "prefix": "iflet",
+    "body": ["if let Some(${1:value}) = ${2:option} {", "    $0", "}"],
+    "description": "If let Some"
+  },
+  "For loop": {
+    "prefix": "forloop",
+    "body": ["for ${1:item} in ${2:iter} {", "    $0", "}"],
+    "description": "For loop"
+  },
+  "Test": {
+    "prefix": "test",
+    "body": ["#[test]", "fn ${1:test_name}() {", "    $0", "}"],
+    "description": "Test function"
+  },
+  "Main": {
+    "prefix": "main",
+    "body": ["fn main() {", "    $0", "}"],
+    "description": "Main function"
+  },
+  "Use std": {
+    "prefix": "usestd",
+    "body": ["use std::${1:collections::HashMap};"],
+    "description": "Use std import"
+  }
+}

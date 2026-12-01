@@ -1,0 +1,87 @@
+{
+  "Console log": {
+    "prefix": "log",
+    "body": ["console.log(${1});"],
+    "description": "Console log"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": ["function ${1:name}(${2}) {", "    $0", "}"],
+    "description": "Function"
+  },
+  "Arrow function": {
+    "prefix": "afn",
+    "body": ["const ${1:name} = (${2}) => {", "    $0", "};"],
+    "description": "Arrow function"
+  },
+  "Async function": {
+    "prefix": "afunc",
+    "body": ["async function ${1:name}(${2}) {", "    $0", "}"],
+    "description": "Async function"
+  },
+  "Named import": {
+    "prefix": "imp",
+    "body": ["import { ${1:name} } from \"${2:module}\";"],
+    "description": "Named import"
+  },
+  "Default import": {
+    "prefix": "impd",
+    "body": ["import ${1:name} from \"${2:module}\";"],
+    "description": "Default import"
+  },
+  "Export default": {
+    "prefix": "expd",
+    "body": ["export default ${1:name};"],
+    "description": "Export default"
+  },
+  "Try catch": {
+    "prefix": "tryc",
+    "body": [
+      "try {",
+      "    $0",
+      "} catch (${1:err}) {",
+      "    console.error(${1:err});",
+      "}"
+    ],
+    "description": "Try/catch block"
+  },
+  "For of": {
+    "prefix": "forof",
+    "body": ["for (const ${1:item} of ${2:iterable}) {", "    $0", "}"],
+    "description": "For...of loop"
+  },
+  "React component": {
+    "prefix": "rfc",
+    "body": [
+      "export function ${1:Component}(${2:props}) {",
+      "    return (",
+      "        <div>$0</div>",
+      "    );",
+      "}"
+    ],
+    "description": "React function component"
+  },
+  "React arrow component": {
+    "prefix": "rafc",
+    "body": [
+      "const ${1:Component} = (${2:props}) => {",
+      "    return (",
+      "        <div>$0</div>",
+      "    );",
+      "};",
+      "",
+      "export default ${1:Component};"
+    ],
+    "description": "React arrow component with default export"
+  },
+  "useState": {
+    "prefix": "us",
+    "body": ["const [${1:state}, set${2:State}] = useState(${3:initial});"],
+    "description": "React useState hook"
+  },
+  "useEffect": {
+    "prefix": "ue",
+    "body": ["useEffect(() => {", "    $0", "}, []);"],
+    "description": "React useEffect hook"
+  }
+}
