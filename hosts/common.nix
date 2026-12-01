@@ -59,11 +59,13 @@
 
   boot.loader = {
     systemd-boot.enable = false;
-    efi.canTouchEfiVariables = true;
+    efi.canTouchEfiVariables = false;
 
     limine = {
       enable = true;
       efiSupport = true;
+      # Avoid efibootmgr/NVRAM changes, which can fail on fresh installs.
+      efiInstallAsRemovable = true;
       maxGenerations = 10;
 
       style = {
