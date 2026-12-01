@@ -86,8 +86,8 @@
       enable = true;
 
       font = {
-        name = "Iosevka";
-        size = 10;
+        name = "Maple Mono NF";
+        size = 9;
       };
 
       settings = {
