@@ -75,18 +75,18 @@ end
 
 function M.setup()
   local palette = {
-    bg = "#111111",
-    bg_container = "#121212",
-    bg_high = "#1c1c1c",
-    fg = "#828282",
-    fg_bright = "#828282",
-    fg_muted = "#636363",
-    border = "#606060",
-    primary = "#aaaaaa",
-    secondary = "#a7a7a7",
-    tertiary = "#cccccc",
-    error = "#dddddd",
-    error_container = "#4e4e4e",
+    bg = "#000000",
+    bg_container = "#110d1a",
+    bg_high = "#1a1428",
+    fg = "#e8d8ff",
+    fg_bright = "#e8d8ff",
+    fg_muted = "#b58fff",
+    border = "#615088",
+    primary = "#b58fff",
+    secondary = "#c79aff",
+    tertiary = "#d8b4ff",
+    error = "#ff6f9b",
+    error_container = "#4c212e",
   }
 
   local syn = {

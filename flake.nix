@@ -86,7 +86,7 @@
           extraSpecialArgs = { inherit inputs; };
           users.sh4dow = {
             imports = [
-              ./home/sh4dow/umbriel-secondary.nix
+              ./home/sh4dow
             ];
           };
 

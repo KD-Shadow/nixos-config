@@ -1,0 +1,68 @@
+id = "sh4dow/theme-source"
+name = "Theme Source"
+version = "1.0.0"
+plugin_api = 26
+author = "sh4dow"
+license = "MIT"
+icon = "palette"
+description = "Minimal switcher for wallpaper, custom, and community palettes."
+tags = ["theming"]
+
+[[setting]]
+key = "custom_palette"
+type = "string"
+label_key = "settings.custom_palette.label"
+description_key = "settings.custom_palette.description"
+default = "AmoledBlack"
+
+[[setting]]
+key = "community_palette"
+type = "string"
+label_key = "settings.community_palette.label"
+description_key = "settings.community_palette.description"
+default = "Lilac AMOLED"
+
+[[setting]]
+key = "wallpaper_scheme"
+type = "string"
+label_key = "settings.wallpaper_scheme.label"
+description_key = "settings.wallpaper_scheme.description"
+default = "m3-content"
+
+[[setting]]
+key = "apply_templates"
+type = "bool"
+label_key = "settings.apply_templates.label"
+description_key = "settings.apply_templates.description"
+default = true
+
+[[widget]]
+id = "source"
+entry = "widget.luau"
+
+[widget.actions]
+left = "panel-toggle sh4dow/theme-source:picker"
+
+[[panel]]
+id = "picker"
+entry = "panel.luau"
+width = 300
+height = 210
+placement = "floating"
+position = "auto"
+
+[[panel]]
+id = "themes-custom"
+entry = "themes-custom.luau"
+width = 360
+height = 420
+placement = "floating"
+position = "auto"
+
+[[panel]]
+id = "themes-community"
+entry = "themes-community.luau"
+width = 360
+height = 420
+placement = "floating"
+position = "auto"

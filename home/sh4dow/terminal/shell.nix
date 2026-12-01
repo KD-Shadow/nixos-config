@@ -142,7 +142,7 @@
       nixrebuild = ''
             cd ~/nixos-config/
             git add .
-            sudo nixos-rebuild switch --flake .#sh4dow-nixos
+            sudo nixos-rebuild switch --flake .#(hostname)
       '';
 
       extract = ''

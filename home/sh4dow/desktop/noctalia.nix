@@ -81,7 +81,7 @@
           capsule_thickness = 0.73999998718500137;
           concave_edge_corners = false;
           enabled = true;
-          end = [ "network" "volume" ];
+          end = [ "network" "volume"];
           margin_edge = 2;
           margin_ends = 500;
           padding = 17;
@@ -435,8 +435,8 @@
           "piero-93/battery-power-management"
           "yuuto/calculator"
           "nirusaki/clearclock" 
-          "lepinx/typer"
           "sh4dow/yt-music"
+          "sh4dow/theme-source"
         ];
         source = [
           {
@@ -493,19 +493,19 @@
         source = "wallpaper";
         wallpaper_scheme = "m3-content";
         templates = {
-          builtin_ids = [ "alacritty" "btop" "gtk3" "gtk4" "ghostty" "kcolorscheme" "kitty" "qt" "starship" ];
+          builtin_ids = [ "alacritty" "btop" "gtk3" "gtk4" "ghostty" "kcolorscheme" "kitty" "qt" "umbriel" ];  
           community_ids = [
             "opencode"
             "libreoffice"
             "neovim"
             "zed"
-            "umbriel"
             "fastfetch"
             "zathura"
             "bat"
             "herdr"
             "lazygit"
             "superfile"
+            "starship"
             "surgedm"
           ];
           enable_builtin_templates = true;
@@ -589,8 +589,16 @@
     };
   };
 
+  xdg.configFile."noctalia/palettes".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/nixos-config/assets/CustomThemes";
+
   xdg.dataFile."noctalia/plugins/yt-music".source =
     config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/yt-music";
+
+  xdg.dataFile."noctalia/plugins/theme-source".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/theme-source";
 
 }

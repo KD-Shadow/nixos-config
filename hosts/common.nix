@@ -1,4 +1,27 @@
 {pkgs,inputs,...}:{
+  imports = [
+    ./greeter.nix
+    inputs.umbriel.nixosModules.default
+  ];
+
+  # Gearlever patch (was previously only applied to sh4dow-nixos)
+  nixpkgs.overlays = [
+    (final: prev: {
+      python3Packages = prev.python3Packages.override {
+        overrides = pyFinal: pyPrev: {
+          desktop-entry-lib = pyPrev.desktop-entry-lib.overridePythonAttrs (old: {
+            postPatch = (old.postPatch or "") + ''
+              substituteInPlace desktop_entry_lib/__init__.py \
+                --replace-fail 'f"TryExec={self.StartupWMClass}\n"' 'f"StartupWMClass={self.StartupWMClass}\n"'
+            '';
+          });
+        };
+      };
+    })
+  ];
+
+  programs.umbriel.enable = true;
+
 # plymouth setup
     boot = {
     plymouth = {
@@ -136,6 +159,10 @@
   programs.dconf.enable = true;
   hardware.bluetooth.enable = true;
   virtualisation.docker.enable = true;
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
   hardware.graphics = {
     enable = true;
     enable32Bit = true;

@@ -6,75 +6,75 @@
     "padding": {
       "top": 1,
       "left": 0,
-      "right": 1
+      "right": 1,
     },
     "color": {
-      "1": "#63aaaa",
-      "2": "#63a7a7"
-    }
+      "1": "#b563ff",
+      "2": "#c763ff",
+    },
   },
   "display": {
     "separator": " ",
     "color": {
-      "keys": "#aaaaaa",
-      "title": "#a7a7a7"
+      "keys": "#b58fff",
+      "title": "#c79aff",
     },
     "percent": {
       "color": {
-        "green": "#cccccc",
-        "yellow": "#e99696",
-        "red": "#dddddd"
-      }
-    }
+        "green": "#d8b4ff",
+        "yellow": "#ab80ff",
+        "red": "#ff6f9b",
+      },
+    },
   },
   "modules": [
     {
       "key": "┏━━━━━━━━┓",
-      "type": "custom"
+      "type": "custom",
     },
     {
       "key": "┃ {#34} Os   {#keys}┃",
-      "type": "os"
+      "type": "os",
     },
     {
       "key": "┃ {#35} ker  {#keys}┃",
       "type": "command",
-      "text": "uname -r | cut -d'-' -f1"
+      "text": "uname -r | cut -d'-' -f1",
     },
     {
       "key": "┃ {#36} wm   {#keys}┃",
       "type": "wm",
-      "format": "{1}"
+      "format": "{1}",
     },
     {
       "key": "┃ {#31} term {#keys}┃",
       "type": "terminal",
-      "format": "{1}"
+      "format": "{1}",
     },
     {
       "key": "┃ {#31} shll {#keys}┃",
       "type": "shell",
-      "format": "{1}"
+      "format": "{1}",
     },
     {
       "key": "┃ {#33}󰞌 up   {#keys}┃",
-      "type": "uptime"
+      "type": "uptime",
     },
     {
       "key": "┃ {#32} Age  {#keys}┃",
       "type": "command",
-      "text": "echo $(( ($(date +%s) - $(stat -c %W / 2>/dev/null || stat -c %Y /)) / 86400 )) days"
+      "text": "echo $(( ($(date +%s) - $(stat -c %W / 2>/dev/null || stat -c %Y /)) / 86400 )) days",
     },
     {
       "key": "┃ {#36}󰟜 mem  {#keys}┃",
       "type": "memory",
       "percent": {
-        "type": 8
-      }
+        "type": 8,
+      },
     },
     {
       "key": "┗━━━━━━━━┛",
-      "type": "custom"
-    }
-  ]
+      "type": "custom",
+    },
+  ],
 }

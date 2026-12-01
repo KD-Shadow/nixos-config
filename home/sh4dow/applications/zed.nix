@@ -81,6 +81,44 @@
             "comment.doc" = {
               font_style = "italic";
             };
+            keyword = {
+              font_style = "italic";
+              font_weight = 700;
+            };
+            function = {
+              font_weight = 700;
+            };
+            type = {
+              font_weight = 700;
+            };
+            "type.builtin" = {
+              font_weight = 700;
+            };
+            constant = {
+              font_weight = 700;
+            };
+            "constant.builtin" = {
+              font_weight = 700;
+            };
+            boolean = {
+              font_weight = 700;
+            };
+            constructor = {
+              font_weight = 700;
+            };
+            "variable.parameter" = {
+              font_style = "italic";
+            };
+            "variable.special" = {
+              font_style = "italic";
+            };
+            emphasis = {
+              font_style = "italic";
+            };
+            "emphasis.strong" = {
+              font_style = "italic";
+              font_weight = 700;
+            };
           };
         };
       };

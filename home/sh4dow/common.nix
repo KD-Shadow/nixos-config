@@ -85,7 +85,7 @@
       ghgrab
       bat
       zathuraPkgs.zathura_pdf_mupdf
-      libreoffice-stable
+    #libreoffice-stable
       tuxedo
       google-cursor
       bluez
@@ -97,6 +97,7 @@
       kitty
       imagemagick
       bubblewrap
+      gearlever 
       inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.limusic.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default

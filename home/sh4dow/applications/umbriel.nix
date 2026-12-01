@@ -1,5 +1,11 @@
-{ inputs, ... }:
+{ config, inputs, lib, ... }:
 
+let
+  templates = config.programs.noctalia.settings.theme.templates;
+  noctaliaColors =
+    (templates.enable_builtin_templates && lib.elem "umbriel" templates.builtin_ids)
+    || (templates.enable_community_templates && lib.elem "umbriel" templates.community_ids);
+in
 {
   imports = [ inputs.umbriel.homeModules.default ];
 
@@ -180,7 +186,7 @@
         "Mod+Shift+Tab" = "spawn noctalia msg window-switcher";
         "Mod+Shift+D" = "spawn noctalia msg panel-toggle aristides/udiskie:manager";
         "Mod+Alt+C" = "spawn noctalia msg panel-toggle yuuto/calculator:panel";
-        "Mod+Alt+T" = "spawn noctalia msg panel-toggle lepinx/typer:test";
+        "Mod+Alt+T" = "spawn noctalia msg panel-toggle sh4dow/theme-source:picker";
         "Mod+M" = "spawn noctalia msg panel-toggle sh4dow/yt-music:panel";
         "Mod+Alt+M" = "spawn noctalia msg panel-toggle sh4dow/yt-music:mini";
         "Mod+Shift+M" = "spawn noctalia msg plugin sh4dow/yt-music:service all toggle";
@@ -214,7 +220,7 @@
 
       appearance = {
         prefer_no_csd = true;
-        border_width = 0;
+        border_width = 1;
         outer_border_width = 0;
         corner_radius = 10;
         drag_opacity = 0.8;
@@ -366,6 +372,10 @@
         delay_ms = 500;
         action = "overview-open";
       };
+    } // lib.optionalAttrs noctaliaColors {
+      include.optional.files = [
+        "${config.home.homeDirectory}/.config/umbriel/noctalia.toml"
+      ];
     };
   };
 }
