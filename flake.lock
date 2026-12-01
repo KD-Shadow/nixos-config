@@ -332,18 +332,14 @@
         ]
       },
       "locked": {
-        "lastModified": 1795541479,
-        "narHash": "sha256-V5FcVvY099hyylEcTWkPckslHhXsYIJLfgh3zlO+dGY=",
-        "owner": "lgse",
-        "repo": "strata",
-        "rev": "ed544cf3bbb3968299ed8223148a65823739d48f",
-        "type": "github"
+        "path": "./apps/strata",
+        "type": "path"
       },
       "original": {
-        "owner": "lgse",
-        "repo": "strata",
-        "type": "github"
-      }
+        "path": "./apps/strata",
+        "type": "path"
+      },
+      "parent": []
     },
     "systems": {
       "locked": {

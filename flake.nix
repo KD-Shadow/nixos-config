@@ -37,13 +37,11 @@
     };
     luciole.url = "github:noctalia-dev/luciole";
     limusic.url = "path:./apps/limusic";
-    # strata.url = "path:./apps/strata";
+    strata = {
+      url = "path:./apps/strata";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     umbriel.url = "github:noctalia-dev/umbriel";
-    # TEMP: disable Strata input so nixos-install does not build it
-    # strata = {
-    #   url = "github:lgse/strata";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
   };
 
 

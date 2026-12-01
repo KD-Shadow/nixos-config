@@ -114,38 +114,42 @@
     ];
     shell=pkgs.fish;
   };
-  # TEMP: disable Strata portal integration so nixos-install does not build it
-  xdg.portal = {
+  xdg.portal =
+    let
+      strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    in
+    {
       enable = true;
 
       extraPortals = with pkgs; [
         xdg-desktop-portal-gtk
         xdg-desktop-portal-wlr
-        # strata.fileChooserPortal
+        strata.fileChooserPortal
       ];
       config =
         let
           portalBackends = {
             default = [ "gtk" ];
 
-            # "org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
             "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
             "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
           };
         in
         {
-          common = { };
+          common = {
+            "org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
+          };
           # mango = portalBackends;
           umbriel = builtins.removeAttrs portalBackends [ "default" ];
         };
     };
 
-  # TEMP: disable Strata DBus file-manager service so nixos-install does not build it
-  # services.dbus.packages =
-  #   let
-  #     strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  #   in
-  #   [ strata.fileManagerService ];
+  services.dbus.packages =
+    let
+      strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    in
+    [ strata.fileManagerService ];
 
   programs.fish.enable = true;
   services.power-profiles-daemon.enable = true;
