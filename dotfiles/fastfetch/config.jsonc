@@ -8,23 +8,23 @@
       "left": 0,
       "right": 1,
     },
-    "color": {
-      "1": "#b563ff",
-      "2": "#c763ff",
-    },
+    // "color": {
+    //   "1": "#b563ff",
+    //   "2": "#c763ff",
+    // },
   },
   "display": {
     "separator": " ",
-    "color": {
-      "keys": "#b58fff",
-      "title": "#c79aff",
-    },
+    // "color": {
+    //   "keys": "#b58fff",
+    //   "title": "#c79aff",
+    // },
     "percent": {
-      "color": {
-        "green": "#d8b4ff",
-        "yellow": "#ab80ff",
-        "red": "#ff6f9b",
-      },
+      // "color": {
+      //   "green": "#d8b4ff",
+      //   "yellow": "#ab80ff",
+      //   "red": "#ff6f9b",
+      // },
     },
   },
   "modules": [

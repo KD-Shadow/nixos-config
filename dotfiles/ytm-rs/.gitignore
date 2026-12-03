@@ -1,0 +1,5 @@
+# ytm-rs runtime data (caches, logs, cookies, history) lives in this dir.
+# Track only the settings/state file.
+*
+!.gitignore
+!app.ron

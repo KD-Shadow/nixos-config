@@ -322,7 +322,30 @@
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "strata": "strata",
-        "umbriel": "umbriel"
+        "umbriel": "umbriel",
+        "ytm-rs": "ytm-rs",
+        "zapfast": "zapfast"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "zapfast",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1789977098,
+        "narHash": "sha256-fKY4BedarKx4aR0+UOHk65hhDW8pxFytFkaUi0VYDYk=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "2776e42828203ec89511699c8dcdedec69ab98e1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "strata": {
@@ -408,6 +431,43 @@
       "original": {
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
+        "type": "github"
+      }
+    },
+    "ytm-rs": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./apps/ytm-rs",
+        "type": "path"
+      },
+      "original": {
+        "path": "./apps/ytm-rs",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "zapfast": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1796166912,
+        "narHash": "sha256-AVqlqe6FTIuXKbtlzDJbvjzMrWq+YezHaZ4dXU5shzA=",
+        "owner": "crmne",
+        "repo": "zapfast",
+        "rev": "c50a0d511930b4b56630b4deaa77449f8dc46d4c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "crmne",
+        "repo": "zapfast",
         "type": "github"
       }
     }

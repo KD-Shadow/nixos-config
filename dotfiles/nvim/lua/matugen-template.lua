@@ -89,24 +89,28 @@ function M.setup()
     error_container = "{{colors.error_container.default.hex}}",
   }
 
+  -- Syntax colors mirror Noctalia's Zed template so Neovim and Zed match.
+  -- Zed mapping: keyword/constructor/tag=secondary, function/type=primary,
+  -- string/number/constant=tertiary, variable/property=on_surface,
+  -- comment/operator/punctuation=on_surface_variant.
   local syn = {
-    keyword = shift(palette.primary, 0, 0.05, -0.02),
-    func = shift(palette.primary, -60, 0.02, 0),
-    string = shift(palette.primary, -150, 0.02, 0),
-    number = shift(palette.tertiary, 80, 0.05, -0.02),
-    constant = shift(palette.tertiary, -20, 0.02, 0),
-    type = shift(palette.primary, -30, 0.02, 0),
-    property = shift(palette.tertiary, 5, 0.02, 0),
-    operator = shift(palette.error, 60, -0.05, 0),
-    parameter = shift(palette.primary, -20, -0.45, 0.05),
-    comment = palette.border,
+    keyword = palette.secondary,
+    func = palette.primary,
+    string = palette.tertiary,
+    number = palette.tertiary,
+    constant = palette.tertiary,
+    type = palette.primary,
+    property = palette.fg,
+    operator = palette.fg_muted,
+    parameter = palette.fg,
+    comment = palette.fg_muted,
     punctuation = palette.fg_muted,
     variable = palette.fg,
-    namespace = shift(palette.primary, -20, 0, -0.03),
+    namespace = palette.primary,
     label = palette.tertiary,
     error = palette.error,
-    added = shift(palette.primary, -150, 0, 0),
-    modified = shift(palette.error, 60, 0, 0),
+    added = palette.tertiary,
+    modified = palette.secondary,
   }
 
   local transparent = false
@@ -129,7 +133,7 @@ function M.setup()
     base09 = syn.number,
     base0A = syn.type,
     base0B = syn.string,
-    base0C = syn.property,
+    base0C = syn.string,
     base0D = syn.func,
     base0E = syn.keyword,
     base0F = palette.error_container,
@@ -282,7 +286,7 @@ function M.setup()
   hl("@function.method.call", { fg = syn.func, bold = true })
   hl("@method", { fg = syn.func, bold = true })
   hl("@method.call", { fg = syn.func, bold = true })
-  hl("@constructor", { fg = syn.type, bold = true })
+  hl("@constructor", { fg = palette.secondary, bold = true })
 
   hl("@type", { fg = syn.type, bold = true })
   hl("@type.builtin", { fg = syn.type, bold = true })
@@ -290,7 +294,7 @@ function M.setup()
   hl("@type.qualifier", { fg = syn.keyword, italic = true })
 
   hl("@variable", { fg = syn.variable })
-  hl("@variable.builtin", { fg = syn.variable, italic = true })
+  hl("@variable.builtin", { fg = syn.type, italic = true })
   hl("@variable.parameter", { fg = syn.parameter, italic = true })
   hl("@variable.parameter.builtin", { fg = syn.parameter, italic = true })
   hl("@variable.member", { fg = syn.property })
@@ -305,26 +309,26 @@ function M.setup()
   hl("@number.float", { fg = syn.number })
   hl("@boolean", { fg = syn.number, bold = true })
   hl("@character", { fg = syn.string })
-  hl("@character.special", { fg = syn.operator })
+  hl("@character.special", { fg = palette.secondary })
   hl("@string", { fg = syn.string })
   hl("@string.documentation", { fg = syn.comment, italic = true })
-  hl("@string.escape", { fg = syn.operator })
-  hl("@string.regex", { fg = syn.number })
-  hl("@string.special", { fg = syn.operator })
+  hl("@string.escape", { fg = syn.string })
+  hl("@string.regex", { fg = syn.string })
+  hl("@string.special", { fg = palette.secondary })
   hl("@string.special.url", { fg = syn.func, underline = true })
-  hl("@string.special.symbol", { fg = syn.constant })
+  hl("@string.special.symbol", { fg = syn.string })
 
   hl("@operator", { fg = syn.operator })
-  hl("@punctuation.bracket", { fg = syn.punctuation })
+  hl("@punctuation.bracket", { fg = palette.secondary })
   hl("@punctuation.delimiter", { fg = syn.punctuation })
-  hl("@punctuation.special", { fg = syn.operator })
+  hl("@punctuation.special", { fg = palette.secondary })
 
   hl("@namespace", { fg = syn.namespace, bold = true })
   hl("@module", { fg = syn.namespace, bold = true })
   hl("@label", { fg = syn.label })
-  hl("@tag", { fg = syn.type })
+  hl("@tag", { fg = palette.secondary })
   hl("@tag.attribute", { fg = syn.property })
-  hl("@tag.delimiter", { fg = syn.punctuation })
+  hl("@tag.delimiter", { fg = palette.secondary })
   hl("@attribute", { fg = syn.property })
   hl("@decorator", { fg = syn.func })
 

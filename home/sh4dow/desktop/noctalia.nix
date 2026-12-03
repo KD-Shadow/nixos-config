@@ -505,6 +505,7 @@
             "herdr"
             "lazygit"
             "superfile"
+            "zapfast"
             "starship"
             "surgedm"
           ];

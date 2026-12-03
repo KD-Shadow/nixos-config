@@ -159,6 +159,8 @@
   services.udisks2.enable = true;
   services.gvfs.enable = true;
   programs.dconf.enable = true;
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.login.enableGnomeKeyring = true;
   hardware.bluetooth.enable = true;
   virtualisation.docker.enable = true;
   programs.appimage = {
@@ -217,6 +219,8 @@
     efibootmgr
     ntfs3g
     exfatprogs
+    webkitgtk_4_1
+    gcr_3  
     parted
     xdg-utils
    (pkgs.python3.withPackages (ps: [

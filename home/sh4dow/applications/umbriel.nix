@@ -1,4 +1,4 @@
-{ config, inputs, lib, ... }:
+{ config, inputs, lib, pkgs, ... }:
 
 let
   templates = config.programs.noctalia.settings.theme.templates;
@@ -60,6 +60,7 @@ in
         # Applications
         "Mod+Return" = "spawn alacritty";
         "Mod+Shift+Return" = "spawn kitty ";
+        "Mod+Shift+W" = "spawn zapfast ";
         "Mod+F" = "spawn ghostty -e superfile";
         "Mod+Shift+T" = "spawn kitty -e smassh";
         "Mod+B" = "spawn firefox";
@@ -187,8 +188,9 @@ in
         "Mod+Shift+D" = "spawn noctalia msg panel-toggle aristides/udiskie:manager";
         "Mod+Alt+C" = "spawn noctalia msg panel-toggle yuuto/calculator:panel";
         "Mod+Alt+T" = "spawn noctalia msg panel-toggle sh4dow/theme-source:picker";
-        "Mod+M" = "spawn noctalia msg panel-toggle sh4dow/yt-music:panel";
-        "Mod+Alt+M" = "spawn noctalia msg panel-toggle sh4dow/yt-music:mini";
+        #"Mod+M" = "spawn noctalia msg panel-toggle sh4dow/yt-music:panel";
+        "Mod+M" = "spawn ytm-rs";
+        "Mod+Alt+M" = "spawn ${pkgs.playerctl}/bin/playerctl --player=ytm_rs play-pause";
         "Mod+Shift+M" = "spawn noctalia msg plugin sh4dow/yt-music:service all toggle";
         "Mod+Alt+W" = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser";
         "Mod+Alt+Space" = "spawn noctalia msg panel-toggle theblackdon/theme-switcher:carousel";

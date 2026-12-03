@@ -1,7 +1,6 @@
 { config, ... }:
 
 {
-  # Local snippets are symlinked out of the repo so they stay editable.
   xdg.configFile."zed/snippets".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/zed/snippets";
 
@@ -223,7 +222,7 @@
 
       ui_font_family = "JetBrainsMono Nerd Font";
       ui_font_size = 12.0;
-      buffer_font_family = "JetBrainsMono Nerd Font";
+      buffer_font_family = "Maple Mono NF";
       buffer_font_size = 12.0;
       buffer_line_height = {
         custom = 2;

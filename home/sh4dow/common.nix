@@ -41,7 +41,6 @@
       tmux
       smassh
       eza
-      ladybird
       zip 
       unzip
       (mpv.override { scripts = [ mpvScripts.mpris ]; })

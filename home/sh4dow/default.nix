@@ -6,6 +6,8 @@
   ./terminal/terminals.nix
   ./applications/strata.nix
   ./applications/umbriel.nix
+  ./applications/zapfast.nix
+  ./applications/ytm-rs.nix
   ];
 
   sh4dow.themeBackend = "noctalia";

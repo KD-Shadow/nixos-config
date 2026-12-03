@@ -41,7 +41,15 @@
       url = "path:./apps/strata";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ytm-rs = {
+      url = "path:./apps/ytm-rs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     umbriel.url = "github:noctalia-dev/umbriel";
+    zapfast = {
+      url = "github:crmne/zapfast";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
 
