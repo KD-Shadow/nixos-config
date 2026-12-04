@@ -45,6 +45,10 @@
       url = "path:./apps/ytm-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tubetui = {
+      url = "path:./apps/tubetui";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     umbriel.url = "github:noctalia-dev/umbriel";
     zapfast = {
       url = "github:crmne/zapfast";

@@ -28,6 +28,9 @@
       use_system_window_tabs = false;
       proxy = "";
 
+      # Close a panel when toggling focus away from it, like mini-files.
+      close_panel_on_toggle = true;
+
       completions = {
         lsp = true;
         lsp_fetch_timeout_ms = 0;
@@ -333,6 +336,24 @@
         };
       };
     };
+
+    userKeymaps = [
+      {
+        context = "Editor && mode == full && vim_mode == normal && !menu";
+        bindings = {
+          "space space" = "file_finder::Toggle";
+          "space e" = "project_panel::Toggle";
+          ":" = "command_palette::Toggle";
+        };
+      }
+      {
+        context = "ProjectPanel && not_editing";
+        bindings = {
+          "space e" = "project_panel::Toggle";
+          "esc" = "vim::ToggleProjectPanelFocus";
+        };
+      }
+    ];
   };
 }
 

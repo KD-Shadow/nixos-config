@@ -81,7 +81,7 @@
           capsule_thickness = 0.73999998718500137;
           concave_edge_corners = false;
           enabled = true;
-          end = [ "network" "volume"];
+          end = [ "network" "volume" "tray"];
           margin_edge = 2;
           margin_ends = 500;
           padding = 17;
@@ -89,7 +89,7 @@
           reserve_space = false;
           scale = 0.7500000037252903;
           smart_auto_hide = true;
-          start = [ "workspaces" "media" ];
+          start = [ "workspaces" "media"];
         };
       };
       calendar = {
@@ -598,8 +598,8 @@
     config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/yt-music";
 
-  xdg.dataFile."noctalia/plugins/theme-source".source =
+  xdg.stateFile."noctalia/plugins/data/theblackdon/theme-switcher".source =
     config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/theme-source";
+      "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugin-data/theblackdon/theme-switcher";
 
 }

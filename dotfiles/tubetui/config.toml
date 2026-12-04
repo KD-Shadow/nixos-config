@@ -1,0 +1,16 @@
+[session]
+asked = true
+browser = "firefox:/home/sh4dow/.config/mozilla/firefox/sh4dow"
+cookies_file = ""
+
+[search]
+topics = ["tera yu jana"]
+
+[player]
+sub_lang = "en"
+
+[ui]
+theme = "tokyo"
+# "Mis recomendados" shows YouTube's whole home feed (up to 200 videos) in
+# YouTube's own order, instead of only videos from my channels.
+home_all = true

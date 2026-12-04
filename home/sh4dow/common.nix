@@ -30,6 +30,7 @@
       neovim
       bat
       rustup
+      go
       actionlint
       nodejs
       power-profiles-daemon

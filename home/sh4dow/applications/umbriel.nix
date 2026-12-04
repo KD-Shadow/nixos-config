@@ -194,6 +194,7 @@ in
         "Mod+Shift+M" = "spawn noctalia msg plugin sh4dow/yt-music:service all toggle";
         "Mod+Alt+W" = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser";
         "Mod+Alt+Space" = "spawn noctalia msg panel-toggle theblackdon/theme-switcher:carousel";
+        "Mod+Shift+Space" = "spawn noctalia msg panel-toggle theblackdon/theme-switcher:wallpapers";
 
         "Alt+MouseMiddle" = "window-set-primary-extent 0.5";
         "Mod+Ctrl+MouseLeft" = "window-minimize";

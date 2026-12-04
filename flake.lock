@@ -322,6 +322,7 @@
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "strata": "strata",
+        "tubetui": "tubetui",
         "umbriel": "umbriel",
         "ytm-rs": "ytm-rs",
         "zapfast": "zapfast"
@@ -393,6 +394,22 @@
         "repo": "default",
         "type": "github"
       }
+    },
+    "tubetui": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./apps/tubetui",
+        "type": "path"
+      },
+      "original": {
+        "path": "./apps/tubetui",
+        "type": "path"
+      },
+      "parent": []
     },
     "umbriel": {
       "inputs": {

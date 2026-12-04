@@ -19,7 +19,7 @@
       font = "system";
       group_sounds = true;
       keep_chats_archived = true;
-      keep_running_in_background = true;
+      keep_running_in_background = false;
       mention_sound = "alert";
       message_sound = "receive";
       notification_content = true;

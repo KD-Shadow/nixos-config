@@ -1,0 +1,129 @@
+{
+  "lastAppliedId": "gruvbox",
+  "themes": [
+    {
+      "id": "wall",
+      "palette": "",
+      "screenshotPath": "",
+      "source": "wallpaper",
+      "title": "Wall",
+      "wallpaperIndex": 0,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-1pglov.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/22.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-3qgwxv.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-lyqdjl.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-gwdw5q.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-wqw1wx.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yxm3xk.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yqkwg7.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yx7g8k.jpg"
+      ]
+    },
+    {
+      "id": "mono",
+      "palette": "Monochrome",
+      "screenshotPath": "",
+      "source": "community",
+      "title": "Mono",
+      "wallpaperIndex": 0,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/elegant.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/dark-bench.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/desert-red-sun.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/black-white-girl.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/railway.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-mdv2lm.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-7pg6zv.png"
+      ]
+    },
+    {
+      "id": "occult",
+      "palette": "Occult Umbral",
+      "screenshotPath": "",
+      "source": "community",
+      "title": "Occult",
+      "wallpaperIndex": 0,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-ex.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/3d-model.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/astronaut.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/keyboard_1.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-gjyoq7.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-xekyjz.jpg"
+      ]
+    },
+    {
+      "id": "catppuccin",
+      "palette": "Catppuccin",
+      "screenshotPath": "",
+      "source": "builtin",
+      "title": "Catppuccin",
+      "wallpaperIndex": 0,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/BlossomsCatppuccin.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/0124.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/flowers-1.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/map.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-6le786.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-8g957j.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-og3p6m.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven_2y2wg6.jpg"
+      ]
+    },
+    {
+      "id": "lilac-amoled",
+      "palette": "Lilac AMOLED",
+      "screenshotPath": "",
+      "source": "community",
+      "title": "Lilac Amoled",
+      "wallpaperIndex": 0,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-mp3v5y.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-p9z31m.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-og3p6m.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-6le786.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/altos-odyssey-purple-mountain-castle.jpg"
+      ]
+    },
+    {
+      "id": "matecito-green",
+      "palette": "Matecito",
+      "screenshotPath": "",
+      "source": "community",
+      "title": "Matecito 'Green'",
+      "wallpaperIndex": 0,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/bush.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/Forest.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/leaves.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/Japan.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-3zwq23.png"
+      ]
+    },
+    {
+      "id": "gruvbox",
+      "palette": "Gruvbox Material Hard",
+      "screenshotPath": "",
+      "source": "community",
+      "title": "Gruvbox",
+      "wallpaperIndex": 5,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/astronaut.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/ALLqk82.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-rqeekj.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yqgk6g.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven_e87wgr.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-gwdvkd.png"
+      ]
+    }
+  ],
+  "version": 1
+}
