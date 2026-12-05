@@ -36,7 +36,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole.url = "github:noctalia-dev/luciole";
-    limusic.url = "path:./apps/limusic";
+    # limusic.url = "path:./apps/limusic";
     strata = {
       url = "path:./apps/strata";
       inputs.nixpkgs.follows = "nixpkgs";

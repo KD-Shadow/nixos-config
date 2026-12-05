@@ -99,7 +99,7 @@
       bubblewrap
       gearlever 
       inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
-      inputs.limusic.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # inputs.limusic.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   programs.home-manager.enable=true;

@@ -11,7 +11,7 @@ import qs.colors
 //
 //   MinimizedDock {
 //       side: "left"
-//       entries: [{ item: mangaLoader.item, icon: "󰗚",
+//       entries: [{ item: novelLoader.item, icon: "󰂺",
 //                   restore: () => ... }]
 //   }
 //

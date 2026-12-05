@@ -168,7 +168,7 @@
         layer = "overlay";
         magnification_scale = 1.65;
         main_axis_padding = 9;
-        pinned = [ "Alacritty" "helium" "firefox" "limusic" ];
+        pinned = [ "Alacritty" "helium" "firefox" ];
         radius = 0;
         radius_top_left = 80;
         radius_top_right = 80;
@@ -516,13 +516,22 @@
               input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/firefox-colors.css";
               output_path = "${config.home.homeDirectory}/.config/mozilla/firefox/sh4dow/chrome/Colors.css";
             };
-            limusic = {
-              input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/limusic.css";
-              output_path = "${config.home.homeDirectory}/.config/limusic/matugen.css";
-            };
+            # limusic = {
+            #   input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/limusic.css";
+            #   output_path = "${config.home.homeDirectory}/.config/limusic/matugen.css";
+            # };
             strata = {
               input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/strata-theme.toml";
               output_path = "${config.home.homeDirectory}/.config/strata/themes/noctalia.toml";
+            };
+            qs-novel = {
+              input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/qs-novel-colors.json";
+              output_path = "${config.home.homeDirectory}/.local/share/qs-novel/colors/Colors.json";
+            };
+
+            qs-manga = {
+              input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/qs-manga-colors.json";
+              output_path = "${config.home.homeDirectory}/.local/share/qs-manga/colors/Colors.json";
             };
             "nvim-base16" = {
               input_path = "${config.home.homeDirectory}/.config/nvim/lua/matugen-template.lua";

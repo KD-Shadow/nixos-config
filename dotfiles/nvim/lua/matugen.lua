@@ -75,18 +75,18 @@ end
 
 function M.setup()
   local palette = {
-    bg = "#1d2021",
-    bg_container = "#282828",
-    bg_high = "#323232",
-    fg = "#d4be98",
-    fg_bright = "#d4be98",
-    fg_muted = "#d4be98",
-    border = "#6a6a6a",
-    primary = "#a9b665",
-    secondary = "#e78a4e",
-    tertiary = "#89b482",
-    error = "#ea6962",
-    error_container = "#5a3534",
+    bg = "#1e1e2e",
+    bg_container = "#313244",
+    bg_high = "#3a3b50",
+    fg = "#cdd6f4",
+    fg_bright = "#cdd6f4",
+    fg_muted = "#a3b4eb",
+    border = "#646883",
+    primary = "#cba6f7",
+    secondary = "#fab387",
+    tertiary = "#94e2d5",
+    error = "#f38ba8",
+    error_container = "#5d3e52",
   }
 
   -- Syntax colors mirror Noctalia's Zed template so Neovim and Zed match.

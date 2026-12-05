@@ -320,10 +320,10 @@ in
           match.is_focused = true;
           opacity = 1.0;
         }
-        {
-          match.app_id = "^limusic$";
-          default_workspace = 4;
-        }
+        # {
+        #   match.app_id = "^limusic$";
+        #   default_workspace = 4;
+        # }
         {
           match.app_id = "^mpv$";
           default_workspace = 5;
@@ -349,6 +349,18 @@ in
           match.app_id = "^pcmanfm$";
           default_floating = true;
           default_floating_size_px = { width = 700; height = 700; };
+        }
+        {
+          match.app_id = "^org[.]quickshell$";
+          match.title = "^Novel Reader$";
+          opacity = 1.0;
+        }
+        {
+          match.app_id = "^org[.]quickshell$";
+          match.title = "^Manga Reader$";
+          default_floating = true;
+          default_floating_size_px = { width = 600; height = 760; };
+          opacity = 1.0;
         }
 
       ];

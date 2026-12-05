@@ -238,6 +238,9 @@ Singleton {
         onExited: (code) => {
             console.warn("[ServiceNovel] Server exited with code", code, "— restarting")
             serverReady = false
+            // The poller stops after its first success, so start it again to
+            // notice the restarted backend.
+            healthPoller.running = true
             restartTimer.start()
         }
     }

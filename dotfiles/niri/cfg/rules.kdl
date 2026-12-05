@@ -46,7 +46,7 @@ window-rule {
 //   open-floating true
 // }
 
-window-rule {
-  match app-id="limusic"
-  open-floating true
-}
+// window-rule {
+//   match app-id="limusic"
+//   open-floating true
+// }

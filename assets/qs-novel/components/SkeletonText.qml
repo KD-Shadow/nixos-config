@@ -16,7 +16,7 @@ Rectangle {
     property real topInset: 56
     property real bottomInset: 56
     property real maxWidth: 720
-    property color blockColor: Qt.rgba(1, 1, 1, 0.07)
+    property color blockColor: Colors.withAlpha(Colors.on_surface, 0.07)
 
     readonly property real _line: fontSize * lineHeight
     readonly property real _measure: Math.min(width - 48, maxWidth)

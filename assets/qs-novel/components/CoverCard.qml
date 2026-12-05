@@ -2,7 +2,7 @@ import QtQuick
 import qs.services as Services
 import qs.colors
 
-// The poster tile shared by the manga / anime / novel grids: cover art with a
+// The poster tile used by the novel grids: cover art with a
 // placeholder and bottom fade, a two-line title bar, and press/hover feedback.
 //
 // Anything else the grid needs — score badges, the progress strip — is added as

@@ -27,18 +27,18 @@ Item {
     readonly property bool _hasPrev: Novel.hasPrevChapter
     readonly property bool _hasNext: Novel.hasNextChapter
 
-    Rectangle { anchors.fill: parent; color: "#1a1714" }
+    Rectangle { anchors.fill: parent; color: Colors.background }
 
     Rectangle {
         id: readerHeader
         anchors { top: parent.top; left: parent.left; right: parent.right }
-        height: 54; color: Qt.rgba(0.08, 0.07, 0.06, 0.97); z: 10
+        height: 54; color: Colors.withAlpha(Colors.surface_container, 0.97); z: 10
         opacity: readerView.headerVisible ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
 
         Rectangle {
             anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
-            height: 1; color: Qt.rgba(1, 1, 1, 0.07)
+            height: 1; color: Colors.withAlpha(Colors.outline_variant, 0.6)
         }
 
         RowLayout {
@@ -49,10 +49,10 @@ Item {
                 width: 44; height: 44
                 Rectangle {
                     anchors.centerIn: parent; width: 34; height: 34; radius: 17
-                    color: backHover.containsMouse ? Qt.rgba(1,1,1,0.1) : "transparent"
+                    color: backHover.containsMouse ? Colors.withAlpha(Colors.on_surface, 0.1) : "transparent"
                     Behavior on color { ColorAnimation { duration: 130 } }
                 }
-                Text { anchors.centerIn: parent; text: "←"; font.pixelSize: 18; color: Qt.rgba(1,1,1,0.7) }
+                Text { anchors.centerIn: parent; text: "←"; font.pixelSize: 18; color: Colors.withAlpha(Colors.on_surface, 0.7) }
                 MouseArea {
                     id: backHover; anchors.fill: parent; hoverEnabled: true
                     onClicked: { Novel.clearChapter(); readerView.backRequested() }
@@ -65,13 +65,13 @@ Item {
                     width: parent.width
                     text: Novel.currentNovel ? Novel.currentNovel.title : ""
                     font.family: readerView.fontDisplay; font.pixelSize: 11
-                    color: Qt.rgba(1,1,1,0.45); elide: Text.ElideRight
+                    color: Colors.withAlpha(Colors.on_surface, 0.45); elide: Text.ElideRight
                 }
                 StyledText {
                     width: parent.width
                     text: Novel.currentChapter ? Novel.currentChapter.title : ""
                     font.family: readerView.fontDisplay; font.pixelSize: 13
-                    color: Qt.rgba(1,1,1,0.85); elide: Text.ElideRight
+                    color: Colors.withAlpha(Colors.on_surface, 0.85); elide: Text.ElideRight
                 }
             }
 
@@ -79,10 +79,10 @@ Item {
                 width: 34; height: 34
                 Rectangle {
                     anchors.centerIn: parent; width: 30; height: 30; radius: 15
-                    color: fsMinusHover.containsMouse ? Qt.rgba(1,1,1,0.1) : "transparent"
+                    color: fsMinusHover.containsMouse ? Colors.withAlpha(Colors.on_surface, 0.1) : "transparent"
                     Behavior on color { ColorAnimation { duration: 120 } }
                 }
-                Text { anchors.centerIn: parent; text: "A−"; font.pixelSize: 10; color: Qt.rgba(1,1,1,0.55) }
+                Text { anchors.centerIn: parent; text: "A−"; font.pixelSize: 10; color: Colors.withAlpha(Colors.on_surface, 0.55) }
                 MouseArea {
                     id: fsMinusHover; anchors.fill: parent; hoverEnabled: true
                     onClicked: readerView.fontSize = Math.max(13, readerView.fontSize - 1)
@@ -93,10 +93,10 @@ Item {
                 width: 34; height: 34
                 Rectangle {
                     anchors.centerIn: parent; width: 30; height: 30; radius: 15
-                    color: fsPlusHover.containsMouse ? Qt.rgba(1,1,1,0.1) : "transparent"
+                    color: fsPlusHover.containsMouse ? Colors.withAlpha(Colors.on_surface, 0.1) : "transparent"
                     Behavior on color { ColorAnimation { duration: 120 } }
                 }
-                Text { anchors.centerIn: parent; text: "A+"; font.pixelSize: 11; color: Qt.rgba(1,1,1,0.55) }
+                Text { anchors.centerIn: parent; text: "A+"; font.pixelSize: 11; color: Colors.withAlpha(Colors.on_surface, 0.55) }
                 MouseArea {
                     id: fsPlusHover; anchors.fill: parent; hoverEnabled: true
                     onClicked: readerView.fontSize = Math.min(26, readerView.fontSize + 1)
@@ -107,13 +107,13 @@ Item {
                 width: 34; height: 34
                 Rectangle {
                     anchors.centerIn: parent; width: 30; height: 30; radius: 15
-                    color: fullscreenHover.containsMouse ? Qt.rgba(1,1,1,0.1) : "transparent"
+                    color: fullscreenHover.containsMouse ? Colors.withAlpha(Colors.on_surface, 0.1) : "transparent"
                     Behavior on color { ColorAnimation { duration: 120 } }
                 }
                 Text {
                     anchors.centerIn: parent
                     text: readerView.isFullscreen ? "🗗" : "⛶"
-                    font.pixelSize: 13; color: Qt.rgba(1,1,1,0.55)
+                    font.pixelSize: 13; color: Colors.withAlpha(Colors.on_surface, 0.55)
                 }
                 MouseArea {
                     id: fullscreenHover; anchors.fill: parent; hoverEnabled: true
@@ -124,13 +124,13 @@ Item {
             Rectangle {
                 visible: Novel.currentChapter !== null && Novel.currentChapter.wordCount > 0
                 height: 24; width: wcTxt.implicitWidth + 18; radius: 12
-                color: Qt.rgba(1,1,1,0.07); border.color: Qt.rgba(1,1,1,0.1); border.width: 1
+                color: Colors.withAlpha(Colors.on_surface, 0.07); border.color: Colors.withAlpha(Colors.on_surface, 0.1); border.width: 1
                 Text {
                     id: wcTxt; anchors.centerIn: parent
                     text: Novel.currentChapter !== null
                         ? (Math.round(Novel.currentChapter.wordCount / 100) / 10) + "k words" : ""
                     font.family: readerView.fontBody; font.pixelSize: 10
-                    font.letterSpacing: 0.4; color: Qt.rgba(1,1,1,0.45)
+                    font.letterSpacing: 0.4; color: Colors.withAlpha(Colors.on_surface, 0.45)
                 }
             }
         }
@@ -139,7 +139,7 @@ Item {
     Item {
         anchors { top: readerHeader.bottom; left: parent.left; right: parent.right }
         height: 2; z: 9
-        Rectangle { anchors.fill: parent; color: Qt.rgba(1,1,1,0.04) }
+        Rectangle { anchors.fill: parent; color: Colors.withAlpha(Colors.on_surface, 0.04) }
         Rectangle {
             width: textScroll.contentHeight > textScroll.height
                 ? parent.width * Math.min(1,
@@ -152,7 +152,7 @@ Item {
 
     // Loading: a ghost page in the reader's own measure and type size
     Rectangle {
-        anchors.fill: parent; color: "#1a1714"; z: 8
+        anchors.fill: parent; color: Colors.background; z: 8
         opacity: Novel.isFetchingChapter ? 1 : 0
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
@@ -173,7 +173,7 @@ Item {
     }
 
     Rectangle {
-        anchors.fill: parent; color: "#1a1714"; z: 7
+        anchors.fill: parent; color: Colors.background; z: 7
         visible: Novel.chapterError.length > 0 && !Novel.isFetchingChapter
         Column {
             anchors.centerIn: parent; spacing: 10
@@ -182,7 +182,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
             }
             Text {
-                text: Novel.chapterError; color: Qt.rgba(1,1,1,0.4)
+                text: Novel.chapterError; color: Colors.withAlpha(Colors.on_surface, 0.4)
                 font.pixelSize: 11; font.family: readerView.fontBody
                 wrapMode: Text.Wrap; width: 260; horizontalAlignment: Text.AlignHCenter; lineHeight: 1.4
             }
@@ -218,7 +218,7 @@ Item {
                 font.family: readerView.fontDisplay
                 font.pixelSize: readerView.fontSize + 7
                 font.bold: true
-                color: Qt.rgba(0.96, 0.93, 0.87, 0.90)
+                color: Colors.withAlpha(Colors.on_surface, 0.9)
                 wrapMode: Text.Wrap; lineHeight: 1.25; bottomPadding: 8
             }
 
@@ -242,7 +242,7 @@ Item {
                     text: modelData
                     font.family: readerView.fontDisplay
                     font.pixelSize: readerView.fontSize
-                    color: Qt.rgba(0.91, 0.87, 0.80, 0.87)
+                    color: Colors.withAlpha(Colors.on_surface, 0.87)
                     wrapMode: Text.Wrap; lineHeight: readerView.lineHeight
                     bottomPadding: Math.round(readerView.fontSize * readerView.lineHeight * 0.75)
                     textFormat: Text.PlainText
@@ -258,11 +258,11 @@ Item {
 
     Rectangle {
         anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
-        height: 56; color: Qt.rgba(0.08, 0.07, 0.06, 0.97); z: 10
+        height: 56; color: Colors.withAlpha(Colors.surface_container, 0.97); z: 10
 
         Rectangle {
             anchors { top: parent.top; left: parent.left; right: parent.right }
-            height: 1; color: Qt.rgba(1,1,1,0.07)
+            height: 1; color: Colors.withAlpha(Colors.outline_variant, 0.6)
         }
 
         Row {
@@ -278,13 +278,13 @@ Item {
                     anchors { verticalCenter: parent.verticalCenter; left: parent.left }
                     width: prevBtnRow.implicitWidth + 28; height: 36; radius: 18
                     color: prevNavArea.containsMouse && readerView._hasPrev
-                        ? Qt.rgba(1,1,1,0.12) : Qt.rgba(1,1,1,0.06)
+                        ? Colors.withAlpha(Colors.on_surface, 0.12) : Colors.withAlpha(Colors.on_surface, 0.06)
                     Behavior on color { ColorAnimation { duration: 120 } }
 
                     Row {
                         id: prevBtnRow; anchors.centerIn: parent; spacing: 5
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: "‹"; font.pixelSize: 18; color: Qt.rgba(1,1,1,0.7) }
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: "Prev"; font.family: readerView.fontBody; font.pixelSize: 12; color: Qt.rgba(1,1,1,0.7) }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: "‹"; font.pixelSize: 18; color: Colors.withAlpha(Colors.on_surface, 0.7) }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: "Prev"; font.family: readerView.fontBody; font.pixelSize: 12; color: Colors.withAlpha(Colors.on_surface, 0.7) }
                     }
                 }
 
@@ -301,7 +301,7 @@ Item {
                     anchors.centerIn: parent
                     text: Novel.currentChapter ? Novel.currentChapter.title : ""
                     font.family: readerView.fontBody; font.pixelSize: 10
-                    color: Qt.rgba(1,1,1,0.28); font.letterSpacing: 0.4
+                    color: Colors.withAlpha(Colors.on_surface, 0.28); font.letterSpacing: 0.4
                     elide: Text.ElideMiddle; width: parent.width - 12
                     horizontalAlignment: Text.AlignHCenter
                 }
@@ -323,8 +323,8 @@ Item {
 
                     Row {
                         id: nextBtnRow; anchors.centerIn: parent; spacing: 5
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: "Next"; font.family: readerView.fontBody; font.pixelSize: 12; color: Qt.rgba(1,1,1,0.92) }
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: "›"; font.pixelSize: 18; color: Qt.rgba(1,1,1,0.92) }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: "Next"; font.family: readerView.fontBody; font.pixelSize: 12; color: Colors.on_primary }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: "›"; font.pixelSize: 18; color: Colors.on_primary }
                     }
                 }
 

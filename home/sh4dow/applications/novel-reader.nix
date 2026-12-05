@@ -3,6 +3,7 @@
 let
   readerSrc = ../../../assets/qs-novel;
   readerDir = "${config.home.homeDirectory}/.local/share/qs-novel";
+  readerRepo = "${config.home.homeDirectory}/nixos-config/assets/qs-novel";
 
   # The backend needs requests, curl_cffi (Cloudflare) and Pillow (WebP covers).
   pythonEnv = pkgs.python3.withPackages (ps: [
@@ -22,7 +23,10 @@ let
   '';
 in
 {
-  home.file.".local/share/qs-novel".source = readerSrc;
+  # Editable install: the app directory points at the repo, so QML changes and
+  # the Noctalia-generated colors/Colors.json apply without rebuilding.
+  home.file.".local/share/qs-novel".source =
+    config.lib.file.mkOutOfStoreSymlink readerRepo;
 
   home.file.".local/share/icons/hicolor/scalable/apps/qs-novel.svg".source =
     "${readerSrc}/icon.svg";

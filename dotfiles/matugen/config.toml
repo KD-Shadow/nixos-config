@@ -33,9 +33,9 @@ input_path = './templates/neovim-colors.lua'
 output_path = '~/.config/nvim/lua/matugen.lua'
 post_hook = 'pkill -SIGUSR1 nvim'
 
-[templates.limusic]
-input_path = './templates/limusic-colors.css'
-output_path = '~/.config/limusic/matugen.css'
+# [templates.limusic]
+# input_path = './templates/limusic-colors.css'
+# output_path = '~/.config/limusic/matugen.css'
 
 [templates.strata]
 input_path = './templates/strata-theme.toml'

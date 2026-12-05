@@ -460,14 +460,15 @@ Item {
                                 anchors { top: parent.top; left: parent.left; topMargin: 8; leftMargin: 8 }
                                 height: 18; radius: 9; width: statusBadge.implicitWidth + 12
                                 color: modelData.status === "Ongoing"
-                                    ? Qt.rgba(0.2, 0.75, 0.4, 0.85)
-                                    : Qt.rgba(0.3, 0.5, 0.9, 0.85)
+                                    ? Colors.withAlpha(Colors.tertiary, 0.9)
+                                    : Colors.withAlpha(Colors.secondary, 0.9)
 
                                 Text {
                                     id: statusBadge; anchors.centerIn: parent
                                     text: (modelData.status || "").toUpperCase()
                                     font.family: browseView.fontBody; font.pixelSize: 7
-                                    font.letterSpacing: 0.8; font.bold: true; color: "white"
+                                    font.letterSpacing: 0.8; font.bold: true
+                                    color: modelData.status === "Ongoing" ? Colors.on_tertiary : Colors.on_secondary
                                 }
                             }
 

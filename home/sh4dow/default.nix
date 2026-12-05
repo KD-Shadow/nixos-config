@@ -10,6 +10,7 @@
   ./applications/ytm-rs.nix
   ./applications/tubetui.nix
   ./applications/novel-reader.nix
+  ./applications/manga-reader.nix
   ];
 
   sh4dow.themeBackend = "noctalia";
