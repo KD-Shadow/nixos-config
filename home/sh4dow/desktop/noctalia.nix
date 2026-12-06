@@ -414,9 +414,28 @@
           hub_layer = "overlay";
           hub_position = "bottom_center";
         };
+        "ishan0121/wallpaper-deck" = {
+          wallhaven_download_dir = "${config.home.homeDirectory}/nixos-config/assets/wallpapers";
+          wallhaven_hires_preview = true;
+          wallpaper_dir = "${config.home.homeDirectory}/nixos-config/assets/wallpapers";
+        };
         "noctalia/wallhaven" = {
           browser_open_near_click = true;
+          browser_placement = "floating";
           download_dir = "${config.home.homeDirectory}/nixos-config/assets/wallpapers";
+        };
+        "notoxus/media-island" = {
+          auto_show = true;
+          click_action = "panel";
+          preview_seconds = 3;
+        };
+        "sh4dow/novel-phoenix" = {
+          reader_layer = "top";
+          reader_position = "center";
+        };
+        "sh4dow/yt-music" = {
+          auto_cache = false;
+          debug_logging = true;
         };
         "yuuto/calculator" = {
           panel_position = "top_right";
@@ -425,18 +444,18 @@
       plugins = {
         auto_update = "official";
         enabled = [
-          "noctalia/wallhaven"
-          "dotnetrob/cat"
-          "ashur-d/wallpaper-widget"
-          "aristides/udiskie"
-          "alexmnrs/github-activity"
-          "theblackdon/theme-switcher"
-          "hy4ri/herdr"
           "piero-93/battery-power-management"
+          "dotnetrob/cat"
           "yuuto/calculator"
-          "nirusaki/clearclock" 
+          "nirusaki/clearclock"
+          "alexmnrs/github-activity"
+          "hy4ri/herdr"
+          "baizhu/paged-todo"
+          "theblackdon/theme-switcher"
+          "aristides/udiskie"
+          "noctalia/wallhaven"
+          "ashur-d/wallpaper-widget"
           "sh4dow/yt-music"
-          "sh4dow/theme-source"
         ];
         source = [
           {
@@ -457,12 +476,13 @@
         button_borders = false;
         card_borders = false;
         corner_radius_scale = 2.0;
-        font_family = "JetBrainsMono NFM";
+        font_family = "Iosevka Heavy Extended Oblique";
         input_borders = false;
         panel_anchor_bar = "Pill";
         polkit_agent = true;
         popup_borders = false;
         settings_show_advanced = true;
+        settings_window_translucent = true;
         show_location = false;
         time_format = "{:%I:%M %p}";
         launcher = {
@@ -470,11 +490,12 @@
         };
         panel = {
           borders = false;
-          clipboard_placement = "attached";
+          clipboard_placement = "floating";
           control_center_placement = "floating";
           control_center_position = "center";
-          launcher_placement = "attached";
-          polkit_placement = "attached";
+          launcher_placement = "floating";
+          polkit_placement = "floating";
+          session_placement = "floating";
           wallpaper_placement = "floating";
           wallpaper_position = "center";
           transparency_mode = "glass";
