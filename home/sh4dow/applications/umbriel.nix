@@ -314,6 +314,10 @@ in
           opacity = 1.0;
         }
         {
+          match.app_id = [ "^streamtube$"];
+          opacity = 1.0;
+        }
+        {
           match.app_id = "^firefox$";
           default_workspace = 3;
           default_maximize_to_edges = true;

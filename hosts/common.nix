@@ -171,6 +171,12 @@
   programs.appimage = {
     enable = true;
     binfmt = true;
+    package = pkgs.appimage-run.override {
+      extraPkgs = pkgs: with pkgs; [
+        webkitgtk_4_1
+        gcr_3
+      ];
+    };
   };
   hardware.graphics = {
     enable = true;
@@ -202,6 +208,9 @@
       mesa
       libgbm
       gtk3
+      webkitgtk_4_1
+      gdk-pixbuf
+      libsoup_3
       nspr
       nss
       pango

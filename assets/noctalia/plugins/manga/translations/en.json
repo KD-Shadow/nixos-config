@@ -1,0 +1,6 @@
+{
+  "settings.python.label": "Python executable",
+  "settings.python.description": "Python used to run the manga backend. Point it at a venv (e.g. ~/.venvs/manga/bin/python) if curl_cffi is installed there.",
+  "settings.webtoon.label": "Webtoon scrolling",
+  "settings.webtoon.description": "Read pages as one continuous vertical strip (like the QuickShell reader). Turn off for paged/right-to-left reading. Toggle per session with w."
+}

@@ -7,7 +7,7 @@
       "screenshotPath": "",
       "source": "wallpaper",
       "title": "Wall",
-      "wallpaperIndex": 0,
+      "wallpaperIndex": 9,
       "wallpaperScheme": "m3-content",
       "wallpapers": [
         "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-1pglov.png",
@@ -18,7 +18,8 @@
         "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-wqw1wx.jpg",
         "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yxm3xk.png",
         "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yqkwg7.jpg",
-        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yx7g8k.jpg"
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yx7g8k.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/pastel-window.png"
       ]
     },
     {
@@ -62,7 +63,7 @@
       "screenshotPath": "",
       "source": "builtin",
       "title": "Catppuccin",
-      "wallpaperIndex": 0,
+      "wallpaperIndex": 2,
       "wallpaperScheme": "m3-content",
       "wallpapers": [
         "/home/sh4dow/nixos-config/assets/wallpapers/BlossomsCatppuccin.png",

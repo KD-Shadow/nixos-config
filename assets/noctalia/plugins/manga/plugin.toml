@@ -1,0 +1,54 @@
+id = "gigi/manga"
+name = "Manga"
+version = "1.4.1"
+plugin_api = 43
+author = "gigi"
+license = "GPL-3.0-or-later"
+icon = "book"
+description = "Manga browser and reader panel (Browse, Library, Reader)."
+tags = ["fun"]
+dependencies = ["python3", "python-curl-cffi", "python-pillow"]
+
+[[setting]]
+key = "python"
+type = "string"
+label_key = "settings.python.label"
+description_key = "settings.python.description"
+default = "python3"
+
+[[setting]]
+key = "webtoon"
+type = "bool"
+label_key = "settings.webtoon.label"
+description_key = "settings.webtoon.description"
+default = true
+
+[[panel]]
+id = "reader"
+entry = "panel.luau"
+width = 860
+height = "fill"
+placement = "floating"
+dismiss_on_outside_click = true
+capture_keys = [
+  "j",
+  "k",
+  "d",
+  "b",
+  "l",
+  "s",
+  "c",
+  "f",
+  "h",
+  "w",
+  "ctrl+plus",
+  "ctrl+shift+plus",
+  "ctrl+equal",
+  "ctrl+shift+equal",
+  "ctrl+KP_Add",
+  "ctrl+minus",
+  "ctrl+KP_Subtract",
+  "ctrl+0",
+  "ctrl+Left",
+  "ctrl+Right",
+]

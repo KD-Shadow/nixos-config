@@ -1,5 +1,13 @@
 { pkgs,config,inputs, ... }:
 
+let
+  readerPython = pkgs.python3.withPackages (ps: [
+    ps.requests
+    ps.curl-cffi
+    ps.pillow
+  ]);
+in
+
 {
   programs.noctalia = {
     enable = true;
@@ -409,6 +417,12 @@
         scale = 0.7;
       };
       plugin_settings = {
+        "gigi/manga" = {
+          python = "${readerPython}/bin/python3";
+        };
+        "gigi/novel" = {
+          python = "${readerPython}/bin/python3";
+        };
         "ashur-d/wallpaper-widget" = {
           close_on_apply = true;
           hub_layer = "overlay";
@@ -428,10 +442,6 @@
           auto_show = true;
           click_action = "panel";
           preview_seconds = 3;
-        };
-        "sh4dow/novel-phoenix" = {
-          reader_layer = "top";
-          reader_position = "center";
         };
         "sh4dow/yt-music" = {
           auto_cache = false;
@@ -456,6 +466,8 @@
           "noctalia/wallhaven"
           "ashur-d/wallpaper-widget"
           "sh4dow/yt-music"
+          "gigi/manga"
+          "gigi/novel"
         ];
         source = [
           {
@@ -545,15 +557,15 @@
               input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/strata-theme.toml";
               output_path = "${config.home.homeDirectory}/.config/strata/themes/noctalia.toml";
             };
-            qs-novel = {
-              input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/qs-novel-colors.json";
-              output_path = "${config.home.homeDirectory}/.local/share/qs-novel/colors/Colors.json";
-            };
-
-            qs-manga = {
-              input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/qs-manga-colors.json";
-              output_path = "${config.home.homeDirectory}/.local/share/qs-manga/colors/Colors.json";
-            };
+            # qs-novel = {
+            #   input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/qs-novel-colors.json";
+            #   output_path = "${config.home.homeDirectory}/.local/share/qs-novel/colors/Colors.json";
+            # };
+            #
+            # qs-manga = {
+            #   input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/qs-manga-colors.json";
+            #   output_path = "${config.home.homeDirectory}/.local/share/qs-manga/colors/Colors.json";
+            # };
             "nvim-base16" = {
               input_path = "${config.home.homeDirectory}/.config/nvim/lua/matugen-template.lua";
               output_path = "${config.home.homeDirectory}/.config/nvim/lua/matugen.lua";
@@ -627,6 +639,14 @@
   xdg.dataFile."noctalia/plugins/yt-music".source =
     config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/yt-music";
+
+  xdg.dataFile."noctalia/plugins/manga".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/manga";
+
+  xdg.dataFile."noctalia/plugins/novel".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/novel";
 
   xdg.stateFile."noctalia/plugins/data/theblackdon/theme-switcher".source =
     config.lib.file.mkOutOfStoreSymlink
