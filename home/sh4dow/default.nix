@@ -8,7 +8,6 @@
   ./applications/umbriel.nix
   ./applications/zapfast.nix
   ./applications/ytm-rs.nix
-  ./applications/tubetui.nix
   ];
 
   sh4dow.themeBackend = "noctalia";

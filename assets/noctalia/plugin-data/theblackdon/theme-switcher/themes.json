@@ -59,9 +59,9 @@
     },
     {
       "id": "catppuccin",
-      "palette": "Catppuccin",
+      "palette": "Catppuccin Macchiato Lavender",
       "screenshotPath": "",
-      "source": "builtin",
+      "source": "community",
       "title": "Catppuccin",
       "wallpaperIndex": 2,
       "wallpaperScheme": "m3-content",

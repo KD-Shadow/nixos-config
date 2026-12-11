@@ -45,10 +45,6 @@
       url = "path:./apps/ytm-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    tubetui = {
-      url = "path:./apps/tubetui";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     umbriel.url = "github:noctalia-dev/umbriel";
     zapfast = {
       url = "github:crmne/zapfast";
@@ -82,14 +78,13 @@
       }
       ];
     };
-    nixosConfigurations.sh4dow-umbriel = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.sh4dow-lite = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
 
       modules = [
-      ./hosts/sh4dow-umbriel/configuration.nix
+      ./hosts/sh4dow-lite/configuration.nix
       home-manager.nixosModules.home-manager
-      chaotic.nixosModules.default
       {
         home-manager = {
           useGlobalPkgs = true;
@@ -97,7 +92,7 @@
           extraSpecialArgs = { inherit inputs; };
           users.sh4dow = {
             imports = [
-              ./home/sh4dow
+              ./home/sh4dow/lite.nix
             ];
           };
 

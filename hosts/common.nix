@@ -1,5 +1,6 @@
 {pkgs,inputs,...}:{
   imports = [
+    ./base.nix
     ./greeter.nix
     inputs.umbriel.nixosModules.default
   ];
@@ -76,51 +77,9 @@
     };
   };
 
-  nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
+  # Hosts that import this full desktop stack need the docker group.
+  users.users.sh4dow.extraGroups = [ "docker" ];
 
-    substituters = pkgs.lib.mkForce [
-      "https://mirror.sjtu.edu.cn/nix-channels/store"
-      "https://mirrors.ustc.edu.cn/nix-channels/store"
-      "https://cache.nixos.org"
-      "https://nyx-cache.chaotic.cx/"
-      "https://noctalia.cachix.org"
-    ];
-    http2 = false;
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
-
-  nixpkgs.config.allowUnfree = true;
-
-  networking.networkmanager.enable = true;
-
-  time.timeZone = "Asia/Kathmandu";
-
-  # Audio
-  services.pipewire = {
-    enable = true;
-    pulse.enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-  };
-
-  # SSH
-  services.openssh.enable = true;
-
-  users.users.sh4dow = {
-    isNormalUser = true;
-    extraGroups = [
-      "wheel"
-      "docker"
-      "networkmanager"
-    ];
-    shell=pkgs.fish;
-  };
   xdg.portal =
     let
       strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
@@ -158,7 +117,6 @@
     in
     [ strata.fileManagerService ];
 
-  programs.fish.enable = true;
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
   services.udisks2.enable = true;
@@ -183,13 +141,6 @@
     enable32Bit = true;
   };
   environment.pathsToLink = [ "/share/wayland-sessions" "/share/xsessions" ];
-
-# Automatic Nix garbage collection
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 14d";
-  };
 
   # nix ld
   programs.nix-ld = {
@@ -226,9 +177,6 @@
     ];
   };
   environment.systemPackages = with pkgs; [
-    git
-    curl
-    wget
     uv
     efibootmgr
     ntfs3g
