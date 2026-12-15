@@ -89,7 +89,7 @@ in
           capsule_thickness = 0.73999998718500137;
           concave_edge_corners = false;
           enabled = true;
-          end = [ "network" "volume" "tray"];
+          end = [ "network" "volume" "tray" "opencode" ];
           margin_edge = 2;
           margin_ends = 500;
           padding = 17;
@@ -450,6 +450,10 @@ in
         "yuuto/calculator" = {
           panel_position = "top_right";
         };
+        "dunarand/bookmarks" = {
+          data_path = "/home/sh4dow/Documents/Notes/bookmarks.json";
+          panel_placement = "floating";
+        };
       };
       plugins = {
         auto_update = "official";
@@ -468,6 +472,8 @@ in
           "sh4dow/yt-music"
           "gigi/manga"
           "gigi/novel"
+          "dunarand/bookmarks"
+          "sh4dow/opencode-sessions"
         ];
         source = [
           {
@@ -553,10 +559,6 @@ in
             #   input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/limusic.css";
             #   output_path = "${config.home.homeDirectory}/.config/limusic/matugen.css";
             # };
-            strata = {
-              input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/strata-theme.toml";
-              output_path = "${config.home.homeDirectory}/.config/strata/themes/noctalia.toml";
-            };
             # qs-novel = {
             #   input_path = "${config.home.homeDirectory}/nixos-config/assets/templates/qs-novel-colors.json";
             #   output_path = "${config.home.homeDirectory}/.local/share/qs-novel/colors/Colors.json";
@@ -621,6 +623,9 @@ in
         network = {
           show_label = false;
         };
+        opencode = {
+          type = "sh4dow/opencode-sessions:widget";
+        };
         wallhaven = {
           type = "noctalia/wallhaven:wallhaven";
         };
@@ -648,8 +653,28 @@ in
     config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/novel";
 
+  xdg.dataFile."noctalia/plugins/opencode-sessions".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugins/opencode-sessions";
+
   xdg.stateFile."noctalia/plugins/data/theblackdon/theme-switcher".source =
     config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugin-data/theblackdon/theme-switcher";
+
+  # The desktop-launcher widget only searches FHS application directories, not
+  # the Nix profile's share/applications. Mirror profile entries into
+  # ~/.local/share/applications so the widget can find Nix-installed apps.
+  home.activation.noctaliaDesktopEntries = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -d "${config.home.profileDirectory}/share/applications" ]; then
+      mkdir -p "$HOME/.local/share/applications"
+      for entry in "${config.home.profileDirectory}"/share/applications/*.desktop; do
+        [ -e "$entry" ] || continue
+        target="$HOME/.local/share/applications/''${entry##*/}"
+        if [ -L "$target" ] || [ ! -e "$target" ]; then
+          ln -sfn "$entry" "$target"
+        fi
+      done
+    fi
+  '';
 
 }

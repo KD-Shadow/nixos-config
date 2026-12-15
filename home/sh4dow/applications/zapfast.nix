@@ -1,11 +1,26 @@
 { inputs, pkgs, ... }:
 
+let
+  # ZapFast uses rfd's XDG portal backend, which dlopens libdbus-1.so at
+  # runtime. It is not in the default loader path, so rfd silently falls back
+  # to zenity (not installed) and no file chooser opens. Add it to the
+  # wrapper's LD_LIBRARY_PATH so Luciole handles Save/Open dialogs.
+  zapfast = pkgs.symlinkJoin {
+    name = "zapfast-${pkgs.zapfast.version}";
+    paths = [ pkgs.zapfast ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/zapfast \
+        --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs.dbus.lib ]}
+    '';
+  };
+in
 {
   imports = [ inputs.zapfast.homeManagerModules.default ];
 
   programs.zapfast = {
     enable = true;
-    package = pkgs.zapfast;
+    package = zapfast;
 
     settings = {
       app_lock_after = "fifteen_minutes";

@@ -1,5 +1,5 @@
 {
-  "lastAppliedId": "catppuccin",
+  "lastAppliedId": "catdark",
   "themes": [
     {
       "id": "wall",
@@ -123,6 +123,43 @@
         "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yqgk6g.png",
         "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven_e87wgr.jpg",
         "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-gwdvkd.png"
+      ]
+    },
+    {
+      "id": "catdark",
+      "palette": "CatppuccinDark",
+      "screenshotPath": "",
+      "source": "custom",
+      "title": "CatDark",
+      "wallpaperIndex": 0,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/flowers-1.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/dark-forest.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/clouds-5.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/BlossomsCatppuccin.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/Dracula.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/0124.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-og3p6m.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven_m3gxg8.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven_ly3x32.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/3d-model.jpg"
+      ]
+    },
+    {
+      "id": "aura",
+      "palette": "Aura",
+      "screenshotPath": "",
+      "source": "community",
+      "title": "Aura",
+      "wallpaperIndex": 0,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-og3p6m.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven_2y2wg6.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/Dracula.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/alfa.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/3d-model.jpg"
       ]
     }
   ],

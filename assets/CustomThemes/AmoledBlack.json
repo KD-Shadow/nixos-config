@@ -3,7 +3,7 @@
   "base": "Amoled Black",
   "dark": {
     "primary": "#FFFFFF",
-    "on_primary": "#000000",
+    "on_primary": "#0a0a0a",
     "secondary": "#999999",
     "on_secondary": "#000000",
     "tertiary": "#FFCC00",

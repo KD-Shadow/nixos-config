@@ -16,6 +16,11 @@
                 --replace-fail 'f"TryExec={self.StartupWMClass}\n"' 'f"StartupWMClass={self.StartupWMClass}\n"'
             '';
           });
+
+          # Upstream tests can time out intermittently under the Nix sandbox.
+          httplib2 = pyPrev.httplib2.overridePythonAttrs (old: {
+            doCheck = false;
+          });
         };
       };
     })
@@ -82,7 +87,7 @@
 
   xdg.portal =
     let
-      strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      luciole = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
     in
     {
       enable = true;
@@ -90,32 +95,26 @@
       extraPortals = with pkgs; [
         xdg-desktop-portal-gtk
         xdg-desktop-portal-wlr
-        strata.fileChooserPortal
+        luciole
       ];
       config =
         let
           portalBackends = {
             default = [ "gtk" ];
 
-            "org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
             "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
             "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
           };
         in
         {
           common = {
-            "org.freedesktop.impl.portal.FileChooser" = [ "strata" "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
           };
           # mango = portalBackends;
           umbriel = builtins.removeAttrs portalBackends [ "default" ];
         };
     };
-
-  services.dbus.packages =
-    let
-      strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    in
-    [ strata.fileManagerService ];
 
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;

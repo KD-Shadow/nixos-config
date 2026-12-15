@@ -4,10 +4,11 @@
   ./desktop/noctalia.nix
   # ./desktop/mango.nix
   ./terminal/terminals.nix
-  ./applications/strata.nix
+  # ./applications/strata.nix
   ./applications/umbriel.nix
   ./applications/zapfast.nix
   ./applications/ytm-rs.nix
+  ./applications/files.nix
   ];
 
   sh4dow.themeBackend = "noctalia";

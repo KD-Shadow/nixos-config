@@ -55,7 +55,7 @@
         font = {
           size = 9;
           builtin_box_drawing = true;
-          normal.family = "JetBrainsMono Nerd Font";
+          normal.family = "JetBrainsMono Nerd Font Mono";
         };
       };
     };

@@ -1,0 +1,12 @@
+{
+  "settings.server_url.label": "Server URL",
+  "settings.server_url.description": "Leave empty to read the URL from OpenCode's service.json (recommended).",
+  "settings.password.label": "Server password",
+  "settings.password.description": "Leave empty to read the password from OpenCode's service.json (recommended).",
+  "settings.session_limit.label": "Max sessions",
+  "settings.session_limit.description": "How many sessions to load from OpenCode.",
+  "settings.poll_ms.label": "Refresh interval (ms)",
+  "settings.poll_ms.description": "How often the session list is refreshed.",
+  "settings.default_directory.label": "New session directory",
+  "settings.default_directory.description": "Leave empty to reuse the directory of the most recent session."
+}

@@ -100,7 +100,6 @@
       gearlever 
       inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
       # inputs.limusic.packages.${pkgs.stdenv.hostPlatform.system}.default
-      inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   programs.home-manager.enable=true;
   #session variables
@@ -140,8 +139,8 @@
       "text/markdown" = "mdfried.desktop";
 
       # File manager
-      "inode/directory" = "io.github.lgse.Strata.desktop";
-      "x-scheme-handler/trash" = "io.github.lgse.Strata.desktop";
+      "inode/directory" = "dev.noctalia.luciole.desktop";
+      "x-scheme-handler/trash" = "dev.noctalia.luciole.desktop";
 
       # terminal
       "application/x-sh" = "Alacritty.desktop";

@@ -1,0 +1,66 @@
+id = "sh4dow/opencode-sessions"
+name = "OpenCode Sessions"
+version = "0.1.0"
+plugin_api = 47
+icon = "code-circle"
+author = "sh4dow"
+license = "MIT"
+description = "Simple OpenCode 2 session manager: list, open, delete, and create sessions from the bar"
+tags = ["development", "productivity", "bar", "panel"]
+
+[[setting]]
+key = "server_url"
+type = "string"
+label_key = "settings.server_url.label"
+description_key = "settings.server_url.description"
+default = ""
+
+[[setting]]
+key = "password"
+type = "string"
+label_key = "settings.password.label"
+description_key = "settings.password.description"
+default = ""
+secret = true
+
+[[setting]]
+key = "session_limit"
+type = "int"
+label_key = "settings.session_limit.label"
+description_key = "settings.session_limit.description"
+default = 100
+min = 10
+max = 500
+
+[[setting]]
+key = "poll_ms"
+type = "int"
+label_key = "settings.poll_ms.label"
+description_key = "settings.poll_ms.description"
+default = 3000
+min = 1000
+max = 30000
+
+[[setting]]
+key = "default_directory"
+type = "folder"
+label_key = "settings.default_directory.label"
+description_key = "settings.default_directory.description"
+default = ""
+
+[[widget]]
+id = "widget"
+entry = "widget.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+placement = "floating"
+position = "center"
+width = 520
+height = "content"
+max_height = 620
+
+[[service]]
+id = "service"
+entry = "service.luau"

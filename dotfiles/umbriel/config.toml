@@ -1,0 +1,285 @@
+[animation]
+curve = "easeout"
+duration_ms = 400
+enabled = true
+
+[animation.layers]
+enabled = true
+
+[animation.windows_in]
+duration_ms = 400
+enabled = true
+scale = 0.3
+style = "zoom"
+
+[animation.windows_move]
+duration_ms = 500
+enabled = true
+
+[animation.windows_opacity]
+duration_ms = 400
+enabled = true
+
+[animation.windows_out]
+duration_ms = 800
+enabled = true
+style = "slide"
+
+[animation.windows_resize]
+duration_ms = 500
+enabled = true
+
+[animation.workspaces]
+duration_ms = 350
+enabled = true
+style = "slide"
+
+[appearance]
+border_width = 0
+corner_radius = 10
+drag_opacity = 0.8
+opaque_fullscreen = true
+outer_border_width = 0
+prefer_no_csd = true
+
+[appearance.blur]
+brightness = 0.9
+contrast = 0.9
+enabled = true
+noise = 0.05
+optimized = true
+passes = 1
+radius = 7
+saturation = 2.0
+
+[appearance.shadow]
+enabled = true
+offset_x = 0
+offset_y = 0
+softness = 15
+
+[appearance.tab_bar]
+corner_radius = -1
+font = "JetBrainsMono Nerd Font Mono 10"
+height = 24
+hide_when_single = false
+max_tabs = 0
+overflow = "scroll"
+padding = 8
+position = "top"
+style = "titles"
+tab_gap = 2
+title_align = "center"
+title_format = "{title}"
+visible = true
+
+[appearance.title_bar]
+mode = "forced"
+height = 28
+font = "JetBrainsMono Nerd Font Mono 8"
+title_align = "center"
+button_position = "left"
+buttons = ["minimize", "maximize", "close"]
+button_size = -1
+button_gap = 8
+button_padding = -1
+button_corner_radius = -1
+button_glyph = "hover"
+button_glyph_size = -1
+button_glyph_stroke = -1
+button_background = true
+
+[environment]
+GLFW_IM_MODULE = "ibus"
+GTK_IM_MODULE = "fcitx"
+QT_AUTO_SCREEN_SCALE_FACTOR = "1"
+QT_IM_MODULE = "fcitx"
+QT_QPA_PLATFORM = "Wayland;xcb"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+QT_WAYLAND_FORCE_DPI = "140"
+SDL_IM_MODULE = "fcitx"
+XMODIFIERS = "@im=fcitx"
+
+[general]
+focus_on_activate = false
+honor_restored_maximize = false
+mod_key = "Super"
+show_cheatsheet = false
+xwayland = true
+xwayland_native_resolution = false
+
+[layout]
+extent_presets = [0.333, 0.5, 0.667, 1.0]
+
+[layout.scrolling]
+default_extent_fraction = 0.667
+
+[hot_corners.top_left]
+action = "overview-open"
+delay_ms = 500
+enabled = true
+
+[include.optional]
+files = ["noctalia.toml"]
+
+[input.cursor]
+follows_focus = false
+hardware_cursor = true
+hide_timeout_ms = 0
+hide_when_typing = false
+size = 24
+theme = "capitaine-cursors"
+
+[input.focus]
+follows_mouse = "sloppy"
+
+[input.keyboard]
+numlock_toggle = true
+options = "caps:escape"
+repeat_delay = 600
+repeat_rate = 25
+
+[keybinds]
+"Alt+A" = "window-toggle-floating"
+"Alt+Down" = "window-focus-down"
+"Alt+E" = "window-set-primary-extent 1.0"
+"Alt+F" = "window-toggle-fullscreen"
+"Alt+H" = "window-focus-left"
+"Alt+J" = "window-focus-down"
+"Alt+K" = "window-focus-up"
+"Alt+L" = "window-focus-right"
+"Alt+Left" = "window-focus-left"
+"Alt+MouseMiddle" = "window-set-primary-extent 0.5"
+"Alt+Right" = "window-focus-right"
+"Alt+S" = "window-swap-previous"
+"Alt+Shift+Down" = "output-focus-down"
+"Alt+Shift+F" = "window-toggle-maximize-to-edges"
+"Alt+Shift+Left" = "output-focus-left"
+"Alt+Shift+Right" = "output-focus-right"
+"Alt+Shift+Up" = "output-focus-up"
+"Alt+Tab" = "overview-toggle"
+"Alt+Up" = "window-focus-up"
+"Alt+WheelDown" = "window-focus-right"
+"Alt+WheelUp" = "window-focus-left"
+"Alt+X" = "window-cycle-primary-extent"
+"Alt+Z" = "window-toggle-scratchpad"
+"Ctrl+Alt+H" = "window-modify-width-left -0.02"
+"Ctrl+Alt+J" = "window-modify-height-down +0.02"
+"Ctrl+Alt+K" = "window-modify-height-down -0.02"
+"Ctrl+Alt+L" = "window-modify-width-right +0.02"
+"Ctrl+Left" = "workspace-previous"
+"Ctrl+Mod+1" = "window-move-to-workspace-silent --index 1"
+"Ctrl+Mod+2" = "window-move-to-workspace-silent --index 2"
+"Ctrl+Mod+3" = "window-move-to-workspace-silent --index 3"
+"Ctrl+Mod+4" = "window-move-to-workspace-silent --index 4"
+"Ctrl+Mod+5" = "window-move-to-workspace-silent --index 5"
+"Ctrl+Mod+6" = "window-move-to-workspace-silent --index 6"
+"Ctrl+Mod+7" = "window-move-to-workspace-silent --index 7"
+"Ctrl+Mod+8" = "window-move-to-workspace-silent --index 8"
+"Ctrl+Mod+9" = "window-move-to-workspace-silent --index 9"
+"Ctrl+Mod+I" = "workspace-set-layout master"
+"Ctrl+Mod+L" = "workspace-set-layout scrolling"
+"Ctrl+Mod+Left" = "window-move-to-workspace-previous"
+"Ctrl+Mod+Right" = "window-move-to-workspace-next"
+"Ctrl+Right" = "workspace-next"
+"Ctrl+Shift+Down" = "window-move-by 0 +50"
+"Ctrl+Shift+Left" = "window-move-by -50 +0"
+"Ctrl+Shift+Right" = "window-move-by +50 +0"
+"Ctrl+Shift+Up" = "window-move-by 0 -50"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Alt+C" = "spawn noctalia msg panel-toggle yuuto/calculator:panel"
+"Mod+Alt+Ctrl+P" = "spawn systemctl poweroff"
+"Mod+Alt+Ctrl+R" = "spawn systemctl reboot"
+"Mod+Alt+Down" = "window-move-to-output-down"
+"Mod+Alt+Left" = "window-move-to-output-left"
+"Mod+Alt+M" = "spawn /nix/store/9bpxkva7shdrkgapws5arr0j5gf4zkpi-playerctl-2.4.1/bin/playerctl --player=ytm_rs play-pause"
+"Mod+Alt+Right" = "window-move-to-output-right"
+"Mod+Alt+S" = "spawn noctalia msg screenshot-region"
+"Mod+Alt+Space" = "spawn noctalia msg panel-toggle theblackdon/theme-switcher:carousel"
+"Mod+Alt+T" = "spawn noctalia msg panel-toggle sh4dow/theme-source:picker"
+"Mod+Alt+Up" = "window-move-to-output-up"
+"Mod+Alt+W" = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser"
+"Mod+B" = "spawn firefox"
+"Mod+Comma" = "spawn noctalia msg settings-toggle"
+"Mod+Ctrl+MouseLeft" = "window-minimize"
+"Mod+Ctrl+MouseMiddle" = "window-toggle-fullscreen"
+"Mod+Ctrl+MouseRight" = "window-close"
+"Mod+D" = "spawn alacritty -e surge"
+"Mod+E" = "spawn luciole"
+"Mod+Escape" = "spawn noctalia msg panel-toggle session"
+"Mod+F" = "spawn ghostty -e superfile"
+"Mod+G" = "window-toggle-pinned"
+"Mod+I" = "window-minimize"
+"Mod+L" = "spawn noctalia msg session lock"
+"Mod+Left" = "workspace-previous"
+"Mod+M" = "spawn ytm-rs"
+"Mod+N" = "workspace-set-layout toggle scrolling master"
+"Mod+O" = "window-toggle-pinned"
+"Mod+Q" = "window-close"
+"Mod+Return" = "spawn alacritty"
+"Mod+Right" = "workspace-next"
+"Mod+S" = "spawn noctalia msg panel-toggle control-center [tab]"
+"Mod+Shift+D" = "spawn noctalia msg panel-toggle aristides/udiskie:manager"
+"Mod+Shift+Down" = "window-swap-down"
+"Mod+Shift+E" = "layout-master-count-increase"
+"Mod+Shift+I" = "window-restore-minimized"
+"Mod+Shift+Left" = "window-swap-left"
+"Mod+Shift+M" = "spawn noctalia msg plugin sh4dow/yt-music:service all toggle"
+"Mod+Shift+Minus" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+"Mod+Shift+Plus" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
+"Mod+Shift+R" = "config-reload"
+"Mod+Shift+Return" = "spawn kitty "
+"Mod+Shift+Right" = "window-swap-right"
+"Mod+Shift+Space" = "spawn noctalia msg panel-toggle theblackdon/theme-switcher:wallpapers"
+"Mod+Shift+T" = "spawn kitty -e smassh"
+"Mod+Shift+Tab" = "spawn noctalia msg window-switcher"
+"Mod+Shift+Up" = "window-swap-up"
+"Mod+Shift+W" = "spawn zapfast "
+"Mod+Shift+WheelDown" = "window-swap-right"
+"Mod+Shift+WheelUp" = "window-swap-left"
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Tab" = "window-focus-next"
+"Mod+U" = "window-focus-last"
+"Mod+Shift+N" = "spawn alacritty -e nvim"
+"Mod+A" = "spawn alacritty -e opencode"
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+W" = "spawn noctalia msg panel-toggle ashur-d/wallpaper-widget:hub"
+"Mod+ALT+B" = "spawn noctalia msg panel-toggle dunarand/bookmarks:panel search"
+XF86AudioLowerVolume = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+XF86AudioMute = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+XF86AudioNext = "spawn noctalia msg media next"
+XF86AudioPlay = "spawn noctalia msg media toggle"
+XF86AudioPrev = "spawn noctalia msg media previous"
+XF86AudioRaiseVolume = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
+XF86MonBrightnessDown = "spawn brightnessctl set 5%-"
+XF86MonBrightnessUp = "spawn brightnessctl set +5%"
+
+[keybinds."Mod+WheelDown"]
+action = "workspace-next"
+cooldown_ms = 150
+
+[keybinds."Mod+WheelUp"]
+action = "workspace-previous"
+cooldown_ms = 150
+
+[[layer_rule]]
+blur = true
+
+[layer_rule.match]
+namespace = "rofi"
+
+[[layer_rule]]
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+[layer_rule.match]
+namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^"]*)$'
