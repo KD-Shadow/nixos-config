@@ -164,7 +164,12 @@
       };
 
       status_bar = {
-        "experimental.show" = false;
+        "active_encoding_button"= "non_utf8";
+        "pending_keystrokes_indicator"= false;
+        "show_active_file"= true;
+        "cursor_position_button"= false;
+        "active_language_button"= false;
+        "experimental.show"= true;
       };
 
       project_panel = {
@@ -301,6 +306,20 @@
           };
         };
 
+        C = {
+          language_servers = [ "clangd" ];
+          formatter = "language_server";
+          format_on_save = "on";
+          tab_size = 4;
+        };
+
+        "C++" = {
+          language_servers = [ "clangd" ];
+          formatter = "language_server";
+          format_on_save = "on";
+          tab_size = 4;
+        };
+
         Rust = {
           formatter = "language_server";
         };
@@ -332,6 +351,20 @@
                 diagnosticMode = "openFilesOnly";
               };
             };
+          };
+        };
+
+        clangd = {
+          binary = {
+            path = "/etc/profiles/per-user/sh4dow/bin/clangd";
+            arguments = [
+              "--background-index"
+              "--clang-tidy"
+              "--header-insertion=iwyu"
+              "--completion-style=detailed"
+              "--function-arg-placeholders"
+              "--fallback-style=llvm"
+            ];
           };
         };
       };

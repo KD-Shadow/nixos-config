@@ -132,6 +132,17 @@
       extraPkgs = pkgs: with pkgs; [
         webkitgtk_4_1
         gcr_3
+        gtk3
+        libsoup_3
+        glib
+        openssl
+        sqlite
+        zlib
+        stdenv.cc.cc.lib
+        libsecret
+        libGL
+        libdrm
+        libgbm
       ];
     };
   };
@@ -151,28 +162,51 @@
       at-spi2-core
       cairo
       cups
+      curl
       dbus
       expat
-      mesa
-      glib
-      mesa
-      libgbm
-      gtk3
-      webkitgtk_4_1
+      fontconfig
+      freetype
       gdk-pixbuf
+      glib
+      gtk3
+      icu
+      libappindicator-gtk3
+      libdrm
+      libgbm
+      libGL
+      libnotify
+      libpulseaudio
+      libsecret
       libsoup_3
-      nspr
-      nss
-      pango
-      systemd
+      libuuid
+      libva
+      libxkbcommon
+      libxkbfile
+      libxml2
+      libxshmfence
       libX11
-      libxcb
+      libXScrnSaver
       libXcomposite
+      libXcursor
       libXdamage
       libXext
       libXfixes
+      libXi
       libXrandr
-      libxkbcommon
+      libXrender
+      libXtst
+      libxcb
+      mesa
+      nspr
+      nss
+      openssl
+      pango
+      sqlite
+      stdenv.cc.cc.lib
+      systemd
+      webkitgtk_4_1
+      zlib
     ];
   };
   environment.systemPackages = with pkgs; [

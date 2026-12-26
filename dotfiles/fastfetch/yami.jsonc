@@ -1,0 +1,88 @@
+// YAMI: пишет yami recolor по палитре шелла
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file-raw",
+    "source": "/home/sh4dow/.config/fastfetch/yami-logo.txt",
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "38;2;178;23;78",
+      "title": "38;2;231;30;101",
+      "output": "38;2;232;219;221",
+      "separator": "38;2;72;16;35"
+    },
+    "key": {
+      "width": 8
+    },
+    "bar": {
+      "char": {
+        "elapsed": "■",
+        "total": "·"
+      },
+      "width": 12,
+      "border": {
+        "left": "",
+        "right": ""
+      }
+    },
+    "percent": {
+      "type": 3,
+      "color": {
+        "green": "38;2;120;200;120",
+        "yellow": "38;2;255;170;40",
+        "red": "38;2;231;30;101"
+      }
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;178;23;78mYAMI \u001b[38;2;101;76;82m// \u001b[38;2;145;117;124mniri"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;72;16;35m──────────────────────────────"
+    },
+    {
+      "type": "title",
+      "key": "host",
+      "format": "{user-name}@{host-name}"
+    },
+    {
+      "type": "os",
+      "key": "os",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "wm",
+      "key": "wm",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "shell",
+      "key": "shell",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "terminal",
+      "key": "term",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "uptime",
+      "key": "uptime"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[48;2;16;8;10m   \u001b[48;2;26;13;17m   \u001b[48;2;72;16;35m   \u001b[48;2;111;14;49m   \u001b[48;2;178;23;78m   \u001b[48;2;231;30;101m   \u001b[48;2;145;117;124m   \u001b[48;2;232;219;221m   \u001b[0m"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "lastAppliedId": "catdark",
+  "lastAppliedId": "wall",
   "themes": [
     {
       "id": "wall",
@@ -160,6 +160,24 @@
         "/home/sh4dow/nixos-config/assets/wallpapers/Dracula.png",
         "/home/sh4dow/nixos-config/assets/wallpapers/alfa.png",
         "/home/sh4dow/nixos-config/assets/wallpapers/3d-model.jpg"
+      ]
+    },
+    {
+      "id": "everforest-dark",
+      "palette": "Everforest Material",
+      "screenshotPath": "",
+      "source": "community",
+      "title": "EverForest Dark",
+      "wallpaperIndex": 0,
+      "wallpaperScheme": "m3-content",
+      "wallpapers": [
+        "/home/sh4dow/nixos-config/assets/wallpapers/best wallpaper.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/Forest.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/bush.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/greenaf.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/Japan.png",
+        "/home/sh4dow/nixos-config/assets/wallpapers/leaves.jpg",
+        "/home/sh4dow/nixos-config/assets/wallpapers/wallhaven-yx7g8k.jpg"
       ]
     }
   ],

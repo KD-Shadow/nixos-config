@@ -50,6 +50,10 @@
       url = "github:crmne/zapfast";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    yami = {
+      url = "github:Trendorin/yami";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
 
@@ -85,6 +89,7 @@
       modules = [
       ./hosts/sh4dow-lite/configuration.nix
       home-manager.nixosModules.home-manager
+      chaotic.nixosModules.default
       {
         home-manager = {
           useGlobalPkgs = true;

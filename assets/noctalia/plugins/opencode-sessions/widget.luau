@@ -1,8 +1,16 @@
 -- Bar button for the OpenCode session manager.
 -- Left click: toggle the session panel.
--- Right click: create a new session immediately.
+-- Right click: create and open a new session immediately.
 
 local current = { status = "offline", total = 0, active_count = 0 }
+local last_sent_seq = 0
+
+local function next_seq()
+    local seq = noctalia.nowMs()
+    if seq <= last_sent_seq then seq = last_sent_seq + 1 end
+    last_sent_seq = seq
+    return seq
+end
 
 local function apply(state)
     if type(state) ~= "table" then return end
@@ -35,5 +43,5 @@ function onClick()
 end
 
 function onRightClick()
-    noctalia.state.set("action", { action = "new", seq = noctalia.nowMs() })
+    noctalia.state.set("action", { action = "new", seq = next_seq() })
 end

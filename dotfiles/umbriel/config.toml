@@ -42,15 +42,51 @@ opaque_fullscreen = true
 outer_border_width = 0
 prefer_no_csd = true
 
+# Unfocused windows at 85% opacity
+# [[window_rule]]
+# match.is_focused = false
+# opacity = 0.85
+
+# [[window_rule]]
+# match.is_focused = true
+# opacity = 1.0
+#
+
+[[window_rule]]
+match.app_id = '^(Alacritty|kitty|dev[.]zed[.]Zed|dev[.]noctalia[.]luciole|neovide)$'
+opacity = 0.8
+blur = true
+blur_optimized = false
+blur_client_requests = false
+blur_ignore_alpha = 0.01
+title_bar = "off"
+
+[[window_rule]]
+match.app_id = '^dev[.]noctalia[.]luciole$'
+default_floating = true
+default_floating_size = { width = 0.4, height = 0.9 }
+
+
 [appearance.blur]
+enabled = true
+client_requests = true
+optimized = true
+passes = 3
+radius = 10
+noise = 0.02
 brightness = 0.9
 contrast = 0.9
-enabled = true
-noise = 0.05
-optimized = true
-passes = 1
-radius = 7
-saturation = 2.0
+saturation = 1.1
+
+# [appearance.blur]
+# brightness = 0.9
+# contrast = 0.9
+# enabled = true
+# noise = 0.05
+# optimized = true
+# passes = 1
+# radius = 7
+# saturation = 2.0
 
 [appearance.shadow]
 enabled = true
@@ -58,20 +94,36 @@ offset_x = 0
 offset_y = 0
 softness = 15
 
+# [appearance.tab_bar]
+# corner_radius = -1
+# font = "JetBrainsMono Nerd Font Mono 10"
+# height = 24
+# hide_when_single = false
+# max_tabs = 0
+# overflow = "scroll"
+# padding = 8
+# position = "top"
+# # style = "titles"
+# tab_gap = 2
+# title_align = "center"
+# title_format = "{title}"
+# visible = true
+
 [appearance.tab_bar]
-corner_radius = -1
-font = "JetBrainsMono Nerd Font Mono 10"
+position = "top"
+attach = "none"
 height = 24
+font = "sans 10"
+padding = 8
+tab_gap = 2
+gap = -1
+corner_radius = -1
+title_format = "{title}"
+title_align = "center"
+visible = true
 hide_when_single = false
 max_tabs = 0
 overflow = "scroll"
-padding = 8
-position = "top"
-style = "titles"
-tab_gap = 2
-title_align = "center"
-title_format = "{title}"
-visible = true
 
 [appearance.title_bar]
 mode = "forced"

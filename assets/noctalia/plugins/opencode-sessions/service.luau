@@ -32,6 +32,10 @@ local function credentials()
     return tostring(url), tostring(password)
 end
 
+local function valid_id(id)
+    return type(id) == "string" and id:match("^[%w_%-]+$") ~= nil
+end
+
 local function request(method, path, body, callback)
     local url, password = credentials()
     local headers = { "Accept: application/json" }
@@ -47,7 +51,7 @@ local function request(method, path, body, callback)
         table.insert(headers, "Content-Type: application/json")
     end
 
-    noctalia.http({
+    local started = noctalia.http({
         url = url .. path,
         method = method,
         body = body_str,
@@ -56,6 +60,10 @@ local function request(method, path, body, callback)
         basic_password = password,
         follow_redirects = false,
     }, callback)
+
+    if not started then
+        callback({ ok = false, status = 0, body = "could not start HTTP request" })
+    end
 end
 
 local function http_ok(resp)
@@ -103,7 +111,7 @@ local function refresh()
         end
 
         request("GET", "/api/session/active", nil, function(resp2)
-            local active_data = decode(resp2)
+            local active_data, active_err = decode(resp2)
             local active = {}
             if active_data and type(active_data.data) == "table" then
                 for id, _ in pairs(active_data.data) do active[id] = true end
@@ -122,7 +130,7 @@ local function refresh()
             local url = credentials()
             noctalia.state.set("state", {
                 status = online and "online" or "offline",
-                error = err or (active_data and "" or "could not read active sessions"),
+                error = err or active_err or "",
                 sessions = sessions,
                 total = #sessions,
                 active_count = active_count,
@@ -143,6 +151,11 @@ local function publish_result(action, seq, ok, id, err)
     })
 end
 
+local function open_session(id)
+    if not valid_id(id) then return false end
+    return noctalia.runInTerminal("opencode --session " .. id) == true
+end
+
 local function new_session(seq)
     local directory = noctalia.getConfig("default_directory")
     if type(directory) ~= "string" or directory == "" then
@@ -160,16 +173,25 @@ local function new_session(seq)
     request("POST", "/api/session", body, function(resp)
         local data, err = decode(resp)
         local id = nil
-        if data and type(data.data) == "table" and type(data.data.id) == "string" then
+        if data and type(data.data) == "table" and valid_id(data.data.id) then
             id = data.data.id
         end
-        publish_result("new", seq, id ~= nil, id, err)
+
+        local opened = false
+        if id then
+            opened = open_session(id)
+            if not opened then err = "could not open a terminal for the new session" end
+        else
+            err = err or "OpenCode did not return a session id"
+        end
+
+        publish_result("new", seq, opened, id or "", err or "")
         refresh()
     end)
 end
 
 local function delete_session(id, seq)
-    if type(id) ~= "string" or not id:match("^[%w_%-]+$") then
+    if not valid_id(id) then
         publish_result("delete", seq, false, id or "", "invalid session id")
         return
     end

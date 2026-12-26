@@ -547,6 +547,7 @@ in
             "zapfast"
             "starship"
             "surgedm"
+            "papirus"
           ];
           enable_builtin_templates = true;
           enable_community_templates = true;
@@ -661,9 +662,6 @@ in
     config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixos-config/assets/noctalia/plugin-data/theblackdon/theme-switcher";
 
-  # The desktop-launcher widget only searches FHS application directories, not
-  # the Nix profile's share/applications. Mirror profile entries into
-  # ~/.local/share/applications so the widget can find Nix-installed apps.
   home.activation.noctaliaDesktopEntries = config.lib.dag.entryAfter [ "writeBoundary" ] ''
     if [ -d "${config.home.profileDirectory}/share/applications" ]; then
       mkdir -p "$HOME/.local/share/applications"

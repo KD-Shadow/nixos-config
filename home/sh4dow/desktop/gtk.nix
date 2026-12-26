@@ -21,7 +21,7 @@
     };
 
     iconTheme = {
-      name = "kora";
+      name = "Papirus-Dark";
     };
     #
     # cursorTheme = {

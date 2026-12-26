@@ -28,9 +28,11 @@
       glib
       btop
       neovim
+      neovide
       bat
       rustup
       go
+      papirus-icon-theme
       actionlint
       nodejs
       power-profiles-daemon
@@ -38,6 +40,10 @@
       luaPackages.tree-sitter-cli
       luarocks
       gcc
+      gnumake
+      gdb
+      clang-tools
+      pkg-config
       mdfried
       tmux
       smassh
@@ -69,8 +75,6 @@
       gtk4
       adw-gtk3
       capitaine-cursors
-      kora-icon-theme
-    #neovide
       superfile
       eog
       github-cli
